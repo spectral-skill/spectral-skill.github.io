@@ -1,0 +1,196 @@
+{
+ "tracking": [
+  {
+   "file": "dance.mp4",
+   "label": "Dance 1",
+   "poster": "dance-poster.jpg",
+   "thumb": "thumbs/dance.jpg"
+  },
+  {
+   "file": "dance2.mp4",
+   "label": "Dance 2",
+   "poster": "dance2-poster.jpg",
+   "thumb": "thumbs/dance2.jpg"
+  },
+  {
+   "file": "dance3.mp4",
+   "label": "Dance 3",
+   "poster": "dance3-poster.jpg",
+   "thumb": "thumbs/dance3.jpg"
+  },
+  {
+   "file": "67-imitation.mp4",
+   "label": "Imitation",
+   "poster": "67-imitation-poster.jpg",
+   "thumb": "thumbs/67-imitation.jpg"
+  },
+  {
+   "file": "kick.mp4",
+   "label": "Kick",
+   "poster": "kick-poster.jpg",
+   "thumb": "thumbs/kick.jpg"
+  },
+  {
+   "file": "reach.mp4",
+   "label": "Reach",
+   "poster": "reach-poster.jpg",
+   "thumb": "thumbs/reach.jpg"
+  },
+  {
+   "file": "high-front.mp4",
+   "label": "High front",
+   "poster": "high-front-poster.jpg",
+   "thumb": "thumbs/high-front.jpg"
+  },
+  {
+   "file": "low-high.mp4",
+   "label": "Low to high",
+   "poster": "low-high-poster.jpg",
+   "thumb": "thumbs/low-high.jpg"
+  },
+  {
+   "file": "walk.mp4",
+   "label": "Walk",
+   "poster": "walk-poster.jpg",
+   "thumb": "thumbs/walk.jpg"
+  },
+  {
+   "file": "walk-wave.mp4",
+   "label": "Walk and wave",
+   "poster": "walk-wave-poster.jpg",
+   "thumb": "thumbs/walk-wave.jpg"
+  },
+  {
+   "file": "side-walk.mp4",
+   "label": "Side walk",
+   "poster": "side-walk-poster.jpg",
+   "thumb": "thumbs/side-walk.jpg"
+  },
+  {
+   "file": "side-step.mp4",
+   "label": "Side step",
+   "poster": "side-step-poster.jpg",
+   "thumb": "thumbs/side-step.jpg"
+  },
+  {
+   "file": "back-step.mp4",
+   "label": "Back step",
+   "poster": "back-step-poster.jpg",
+   "thumb": "thumbs/back-step.jpg"
+  },
+  {
+   "file": "turn90.mp4",
+   "label": "Turn 90°",
+   "poster": "turn90-poster.jpg",
+   "thumb": "thumbs/turn90.jpg"
+  },
+  {
+   "file": "turn180.mp4",
+   "label": "Turn 180°",
+   "poster": "turn180-poster.jpg",
+   "thumb": "thumbs/turn180.jpg"
+  },
+  {
+   "file": "turn-walk-arm-up.mp4",
+   "label": "Turning walk, arm up",
+   "poster": "turn-walk-arm-up-poster.jpg",
+   "thumb": "thumbs/turn-walk-arm-up.jpg"
+  },
+  {
+   "file": "turn-walk-armhold.mp4",
+   "label": "Turning walk, arm hold",
+   "poster": "turn-walk-armhold-poster.jpg",
+   "thumb": "thumbs/turn-walk-armhold.jpg"
+  }
+ ],
+ "chaining": [
+  {
+   "file": "chain1.mp4",
+   "label": "Chain 1",
+   "poster": "chain1-poster.jpg",
+   "thumb": "thumbs/chain1.jpg"
+  },
+  {
+   "file": "chain2.mp4",
+   "label": "Chain 2",
+   "poster": "chain2-poster.jpg",
+   "thumb": "thumbs/chain2.jpg"
+  },
+  {
+   "file": "chain3.mp4",
+   "label": "Chain 3",
+   "poster": "chain3-poster.jpg",
+   "thumb": "thumbs/chain3.jpg"
+  }
+ ],
+ "composition": [
+  {
+   "file": "comp-base.mp4",
+   "label": "Base",
+   "poster": "comp-base-poster.jpg",
+   "thumb": "thumbs/comp-base.jpg"
+  },
+  {
+   "file": "comp-rrr.mp4",
+   "label": "Composed 1",
+   "poster": "comp-rrr-poster.jpg",
+   "thumb": "thumbs/comp-rrr.jpg"
+  },
+  {
+   "file": "comp-rrr-l1.mp4",
+   "label": "Composed 2",
+   "poster": "comp-rrr-l1-poster.jpg",
+   "thumb": "thumbs/comp-rrr-l1.jpg"
+  },
+  {
+   "file": "comp-rrr-l2.mp4",
+   "label": "Composed 3",
+   "poster": "comp-rrr-l2-poster.jpg",
+   "thumb": "thumbs/comp-rrr-l2.jpg"
+  },
+  {
+   "file": "comp-rrr-l3.mp4",
+   "label": "Composed 4",
+   "poster": "comp-rrr-l3-poster.jpg",
+   "thumb": "thumbs/comp-rrr-l3.jpg"
+  },
+  {
+   "file": "comp-rrr-r1.mp4",
+   "label": "Composed 5",
+   "poster": "comp-rrr-r1-poster.jpg",
+   "thumb": "thumbs/comp-rrr-r1.jpg"
+  },
+  {
+   "file": "comp-rrr-r2.mp4",
+   "label": "Composed 6",
+   "poster": "comp-rrr-r2-poster.jpg",
+   "thumb": "thumbs/comp-rrr-r2.jpg"
+  },
+  {
+   "file": "comp-rrr-r2-b.mp4",
+   "label": "Composed 7",
+   "poster": "comp-rrr-r2-b-poster.jpg",
+   "thumb": "thumbs/comp-rrr-r2-b.jpg"
+  }
+ ],
+ "language": [
+  {
+   "file": "vla1.mp4",
+   "label": "Language 1",
+   "poster": "vla1-poster.jpg",
+   "thumb": "thumbs/vla1.jpg"
+  },
+  {
+   "file": "vla2.mp4",
+   "label": "Language 2",
+   "poster": "vla2-poster.jpg",
+   "thumb": "thumbs/vla2.jpg"
+  },
+  {
+   "file": "vla3.mp4",
+   "label": "Language 3",
+   "poster": "vla3-poster.jpg",
+   "thumb": "thumbs/vla3.jpg"
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "_readme": "Comparison players, one tab per case. Every video carries its own panel labels. aspect is the video's width / height; a case with file null renders a placeholder.",
+ "steer": {
+  "aspect": "2560 / 860",
+  "cases": [
+   {
+    "title": "Raise the right arm",
+    "caption": "A walk edited four ways: our arm knob (a = 3), a SONIC token direction and the matched joint offset on the servo targets, all on the same walk clip, and a BFM-Zero reward prompt on BFM-Zero's own walk.",
+    "file": "steer_walk_rarm.mp4",
+    "poster": "steer_walk_rarm-poster.jpg"
+   },
+   {
+    "title": "Spread the arms",
+    "caption": "Arms out while walking: our knob (a = 3), a SONIC token direction, the matched joint offset, and a BFM-Zero prompt on both shoulder rolls.",
+    "file": "steer_walk_spread.mp4",
+    "poster": "steer_walk_spread-poster.jpg"
+   },
+   {
+    "title": "Speed up",
+    "caption": "Our speed knob adds 0.33 m/s. No SONIC token direction we tried, principal or fitted to labels, reaches the speed target; BFM-Zero needs a calibrated speed prompt.",
+    "file": "steer_walk_speed.mp4",
+    "poster": "steer_walk_speed-poster.jpg"
+   },
+   {
+    "title": "Turn",
+    "caption": "SONIC's token turns the robot about as well as ours (both encode a heading-relative window); BFM-Zero turns with a calibrated yaw-rate prompt.",
+    "file": "steer_walk_turn.mp4",
+    "poster": "steer_walk_turn-poster.jpg"
+   }
+  ]
+ },
+ "forcing": {
+  "aspect": "3840 / 720",
+  "cases": [
+   {
+    "title": "Walk + right arm",
+    "caption": "The joint offset replays the knob run's mean joint deviation. Added to the action it overshoots the pose; on the servo target the policy cancels part of it.",
+    "file": "forcing_walk_rarm.mp4",
+    "poster": "forcing_walk_rarm-poster.jpg"
+   },
+   {
+    "title": "Jog + right arm",
+    "caption": "The same comparison on a jog (a = 2).",
+    "file": "forcing_jog_rarm.mp4",
+    "poster": "forcing_jog_rarm-poster.jpg"
+   },
+   {
+    "title": "Walk + high steps",
+    "caption": "The foot-clearance knob raises the swing foot; copied into joint space, the same edit crouches or topples the robot.",
+    "file": "forcing_walk_clearance.mp4",
+    "poster": "forcing_walk_clearance-poster.jpg"
+   },
+   {
+    "title": "Carry + turn",
+    "caption": "A turn changes the gait, not a pose: through joint offsets the heading change falls short.",
+    "file": "forcing_carry_turn.mp4",
+    "poster": "forcing_carry_turn-poster.jpg"
+   },
+   {
+    "title": "Walk + wave",
+    "caption": "A designed wave edit in the skill against a joint-space sinusoid fitted to it.",
+    "file": "forcing_walk_wave.mp4",
+    "poster": "forcing_walk_wave-poster.jpg"
+   }
+  ]
+ },
+ "chaining": {
+  "aspect": "1280 / 520",
+  "cases": [
+   {
+    "title": "Four-direction jog",
+    "caption": "Forward, backward, left and right jogs near 2 m/s, switched in 0.04 s. Neither controller falls; the RMS joint acceleration during the switches is 24.6 rad/s² for ours and 77.1 for SONIC.",
+    "file": "chain_quad_direction.mp4",
+    "poster": "chain_quad_direction-poster.jpg"
+   },
+   {
+    "title": "Run, dance, idle",
+    "caption": "A jog, an in-place dance and a standing idle, switched in 0.04 s. Neither controller falls.",
+    "file": "chain_run_dance_idle.mp4",
+    "poster": "chain_run_dance_idle-poster.jpg"
+   }
+  ]
+ }
+}

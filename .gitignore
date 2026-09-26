@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# uv
+.venv/
+uv.lock
+
+# IDE
+.vscode/
+*.swp
+*.swo
+
+# build outputs
+_site/
+target/
+
+# temp files
+*.tmp
+*.bak
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# todo
+TODO.md
+
+# scratch: keep the scripts, not the data and renders
+work/*
+!work/*.py
+!work/bundle/
+work/bundle/*
+!work/bundle/*.json
+!work/bundle/README.md
+
+# editor / agent config with local paths
+.claude/
+.codex/
+.idea/
+
+# credentials and history backups
+.env
+.env.*
+*.pem
+*.key
+*.bundle
+
+# Media not cleared for public view; kept locally, never committed.
+archive/

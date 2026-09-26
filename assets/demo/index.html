@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive skill composition</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="./demo.css?v=20260923c">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="demo" id="demo">
+    <!-- the stage: 3D view with status, readout and the instruction bar on top of it -->
+    <div class="demo-stage">
+      <canvas id="view"></canvas>
+      <div class="stage-top">
+        <div class="demo-status" id="status">Loading…</div>
+        <div class="demo-hud" id="hud"></div>
+      </div>
+      <div class="demo-say">
+        <div class="say-examples">
+          <button class="phrase-eg" type="button">raise your right hand</button>
+          <button class="phrase-eg" type="button">hurry up</button>
+          <button class="phrase-eg" type="button">turn left</button>
+          <button class="phrase-eg" type="button">high knees</button>
+          <button class="phrase-eg" type="button">airplane</button>
+          <button class="phrase-eg" type="button">relax</button>
+        </div>
+        <div class="say-bar">
+          <input id="phrase" type="text" autocomplete="off" placeholder="Say it: “raise your right hand”, “hurry up”, “turn left”…" aria-label="Instruction">
+          <button class="say-go" id="phrase-go" type="button">Go</button>
+        </div>
+        <div class="say-out" id="phrase-out" aria-live="polite"></div>
+      </div>
+      <div class="demo-overlay" id="overlay">
+        <div class="demo-progress"><div class="demo-progress-bar" id="progress"></div></div>
+        <div class="demo-overlay-text" id="overlay-text">Fetching the policy, the simulator and the robot model…</div>
+      </div>
+    </div>
+
+    <!-- the panel: mode tabs, the current mode's controls (scrolls), push and playback -->
+    <aside class="demo-panel">
+      <div class="demo-modes" role="tablist" aria-label="Mode">
+        <button class="mode-btn is-active" id="mode-knobs" type="button" role="tab">Knobs</button>
+        <button class="mode-btn" id="mode-mix" type="button" role="tab">Mix</button>
+        <button class="mode-btn" id="mode-chain" type="button" role="tab">Chain</button>
+      </div>
+
+      <div class="panel-body">
+        <div id="panel-knobs">
+          <div class="panel-label">Base skill</div>
+          <div class="seg" id="bases" role="radiogroup" aria-label="Base skill"></div>
+          <div class="panel-label">Composition</div>
+          <div class="chips" id="rows" role="radiogroup" aria-label="Composition"></div>
+          <p class="row-blurb" id="row-blurb"></p>
+          <div class="demo-knobs" id="knobs-primary"></div>
+          <label class="chk"><input type="checkbox" id="sweep" checked> follow the schedule <span class="chk-hint">(drag a slider to take over)</span></label>
+          <details class="demo-more">
+            <summary>Other knobs</summary>
+            <div class="demo-knobs demo-knobs-more" id="knobs-more"></div>
+          </details>
+        </div>
+
+        <div id="panel-mix" hidden>
+          <div class="panel-label">Skills to mix</div>
+          <div class="mix-selects">
+            <label class="pick"><span>A</span><select id="mix-a" aria-label="Skill A"></select></label>
+            <label class="pick"><span>B</span><select id="mix-b" aria-label="Skill B"></select></label>
+            <label class="pick"><span>C</span><select id="mix-c" aria-label="Skill C"></select></label>
+          </div>
+          <canvas id="mix-pad" width="300" height="240" aria-label="Drag inside the triangle to set the three weights"></canvas>
+          <div id="mix-slider-wrap" class="knob" hidden>
+            <div class="knob-track"><span class="knob-min">A</span><input type="range" id="mix-slider" min="0" max="100" step="1" value="50" aria-label="Mix weight"><span class="knob-max">B</span></div>
+          </div>
+          <div class="mix-weights" id="mix-weights"></div>
+          <div class="panel-label">Presets</div>
+          <div class="chips" id="mix-presets"></div>
+          <p class="panel-note">Each tick the command is Σ wᵢ zᵢ(t), every clip on its own loop. The predictor is affine in z, so this mixes the predicted futures.</p>
+        </div>
+
+        <div id="panel-chain" hidden>
+          <div class="panel-label">Add a skill</div>
+          <div class="skill-palette" id="palette"></div>
+          <div class="panel-label">Chain so far</div>
+          <div class="chain-history" id="chain-history"></div>
+          <div class="knob">
+            <div class="knob-head"><span class="knob-title">Switch overlap</span><span class="knob-value" id="overlap-value"></span></div>
+            <div class="knob-track"><span class="knob-min">cut</span><input type="range" id="overlap-range" min="2" max="60" step="1" aria-label="Switch overlap in ticks"><span class="knob-max">fade</span></div>
+          </div>
+          <div class="chain-actions">
+            <label class="chk"><input type="checkbox" id="loop-seq"> loop the sequence</label>
+            <button class="btn" id="cut-now" type="button">Hard cuts</button>
+            <button class="btn" id="chain-clear" type="button">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-foot">
+        <div class="push-row">
+          <span class="panel-label">Push</span>
+          <button class="btn push-btn" data-from="left" type="button" title="Push from the left" aria-label="Push from the left">←</button>
+          <button class="btn push-btn" data-from="front" type="button" title="Push from the front" aria-label="Push from the front">↓</button>
+          <button class="btn push-btn" data-from="back" type="button" title="Push from behind" aria-label="Push from behind">↑</button>
+          <button class="btn push-btn" data-from="right" type="button" title="Push from the right" aria-label="Push from the right">→</button>
+          <input type="range" id="push-mag" aria-label="Push strength"><span class="push-value" id="push-value"></span>
+        </div>
+        <div class="demo-transport">
+          <button id="play" class="btn" disabled>Pause</button>
+          <button id="reset" class="btn" disabled>Restart</button>
+          <label class="chk"><input type="checkbox" id="slow"> half speed</label>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <script type="module" src="./demo.js?v=20260923c"></script>
+</body>
+</html>

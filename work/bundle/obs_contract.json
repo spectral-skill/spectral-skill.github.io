@@ -1,0 +1,59 @@
+{
+  "terms": [
+    {
+      "name": "latent_command",
+      "width": 66,
+      "normalize": false,
+      "history_length": 1,
+      "history_stride": 1,
+      "history_order": "oldest_first",
+      "reset_fill": "repeat_first"
+    },
+    {
+      "name": "projected_gravity",
+      "width": 3,
+      "normalize": true,
+      "history_length": 10,
+      "history_stride": 1,
+      "history_order": "oldest_first",
+      "reset_fill": "repeat_first"
+    },
+    {
+      "name": "base_ang_vel",
+      "width": 3,
+      "normalize": true,
+      "history_length": 10,
+      "history_stride": 1,
+      "history_order": "oldest_first",
+      "reset_fill": "repeat_first"
+    },
+    {
+      "name": "joint_pos_rel",
+      "width": 29,
+      "normalize": true,
+      "history_length": 10,
+      "history_stride": 1,
+      "history_order": "oldest_first",
+      "reset_fill": "repeat_first"
+    },
+    {
+      "name": "joint_vel_rel",
+      "width": 29,
+      "normalize": true,
+      "history_length": 10,
+      "history_stride": 1,
+      "history_order": "oldest_first",
+      "reset_fill": "repeat_first"
+    },
+    {
+      "name": "last_action",
+      "width": 29,
+      "normalize": true,
+      "history_length": 10,
+      "history_stride": 1,
+      "history_order": "oldest_first",
+      "reset_fill": "repeat_first"
+    }
+  ],
+  "total_width": 996
+}

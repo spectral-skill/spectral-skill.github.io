@@ -1,0 +1,346 @@
+/* Base page styles for the project page (Tufted theme). */
+
+article {
+    --tufted-text-width: clamp(42rem, 47.35vw, 54rem);
+    --tufted-margin-gap: clamp(1.5rem, 2vw, 2rem);
+    --tufted-sidenote-width: clamp(16rem, calc(29.21vw - var(--tufted-margin-gap)), 31.5rem);
+    --tufted-wide-width: calc(var(--tufted-text-width) + var(--tufted-margin-gap) + var(--tufted-sidenote-width));
+    --tufted-margin-width: var(--tufted-sidenote-width);
+    --tufted-margin-right: 0rem;
+    --tufted-frame-radius: 10px;
+}
+
+article.full-width-page {
+    --tufted-text-width: 100%;
+    --tufted-wide-width: 100%;
+    --tufted-margin-gap: 0rem;
+    --tufted-margin-width: 0rem;
+    --tufted-margin-right: 0rem;
+    --tufted-sidenote-width: 100%;
+}
+
+article.full-width-page > section {
+    width: 100%;
+    max-width: 100%;
+}
+
+article p,
+article ul,
+article ol,
+article dl {
+    width: var(--tufted-text-width);
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+article p,
+article li,
+article dd {
+    text-align: left;
+    text-justify: auto;
+    hyphens: manual;
+}
+
+.fullwidth p,
+.fullwidth ul,
+.fullwidth ol,
+.fullwidth dl {
+    width: 100%;
+}
+
+h1 {
+    margin-bottom: 2rem;
+}
+
+.fullwidth h4 {
+    font-size: 1.1rem;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(0, 0, 0, 0.45);
+    border-top: 1px solid rgba(128, 128, 128, 0.15);
+    margin-top: 2.5rem;
+    margin-bottom: 1.4rem;
+    padding-top: 1rem;
+}
+
+article h3 {
+    width: var(--tufted-text-width);
+    box-sizing: border-box;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+section > table {
+    width: fit-content;
+    max-width: var(--tufted-text-width);
+    box-sizing: border-box;
+    left: 0;
+    transform: none;
+    margin: 1.5em 0;
+}
+
+section[role="doc-bibliography"] {
+    --bibliography-hang: 2.25rem;
+    width: var(--tufted-text-width);
+    max-width: var(--tufted-text-width);
+    box-sizing: border-box;
+    margin: 2.5rem 0 0;
+}
+
+article section[role="doc-bibliography"] h2,
+article section[role="doc-bibliography"] ul {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+section[role="doc-bibliography"] ul {
+    padding-left: 0;
+    list-style: none;
+}
+
+section[role="doc-bibliography"] li {
+    max-width: 100%;
+    box-sizing: border-box;
+    padding-left: var(--bibliography-hang);
+    text-indent: calc(-1 * var(--bibliography-hang));
+    overflow-wrap: anywhere;
+}
+
+a[role="doc-biblioref"],
+a[role="doc-biblioref"]:link,
+a[role="doc-biblioref"]:visited,
+a[role="doc-backlink"],
+a[role="doc-backlink"]:link,
+a[role="doc-backlink"]:visited {
+    display: inline-block;
+    color: rgba(90, 90, 90, 0.95);
+    background-image: none !important;
+    text-shadow: none !important;
+    text-decoration: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+}
+
+a[role="doc-biblioref"]:hover,
+a[role="doc-biblioref"]:focus-visible,
+a[role="doc-backlink"]:hover,
+a[role="doc-backlink"]:focus-visible {
+    color: rgba(55, 55, 55, 0.98);
+    background-image: none !important;
+    text-decoration: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+}
+
+.proj-icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    background-color: currentColor;
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    vertical-align: -0.1em;
+    flex-shrink: 0;
+}
+
+.icon-project {
+    -webkit-mask-image: url('/assets/icons/project-page.svg');
+    mask-image: url('/assets/icons/project-page.svg');
+}
+
+.icon-paper {
+    -webkit-mask-image: url('/assets/icons/paper.svg');
+    mask-image: url('/assets/icons/paper.svg');
+}
+
+.icon-arxiv {
+    -webkit-mask-image: url('/assets/icons/arxiv.svg');
+    mask-image: url('/assets/icons/arxiv.svg');
+}
+
+.icon-video {
+    -webkit-mask-image: url('/assets/icons/video.svg');
+    mask-image: url('/assets/icons/video.svg');
+}
+
+.tufted-frame {
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--theme-paper-border, #d8c9a8);
+    border-radius: var(--tufted-frame-radius);
+    background-color: var(--theme-paper-bg, #f8f5ee);
+    color: var(--theme-paper-text, #1f1b16);
+    box-sizing: border-box;
+    overflow-x: auto;
+    overflow-y: hidden;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+}
+
+.tufted-frame > * {
+    display: block;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.tufted-frame > p {
+    width: 100%;
+    margin: 0;
+}
+
+.tufted-frame > img,
+.tufted-frame > svg {
+    height: auto;
+}
+
+.tufted-frame > table,
+.tufted-frame > pre {
+    width: 100%;
+    left: 0;
+    transform: none;
+    margin: 0;
+}
+
+.tufted-frame > table {
+    display: table;
+}
+
+.tufted-frame table {
+    color: var(--theme-paper-text, #1f1b16) !important;
+    background-color: transparent !important;
+}
+
+.tufted-frame table tr {
+    background-color: transparent !important;
+}
+
+.tufted-frame table th,
+.tufted-frame table td {
+    border-color: color-mix(in srgb, var(--theme-paper-border, #d8c9a8) 72%, var(--theme-paper-text, #1f1b16) 28%) !important;
+    color: var(--theme-paper-text, #1f1b16) !important;
+    background-color: transparent !important;
+}
+
+.tufted-frame table tr:first-child td,
+.tufted-frame table th,
+.tufted-frame table thead td {
+    background-color: color-mix(in srgb, var(--theme-paper-bg, #f8f5ee) 86%, var(--theme-paper-text, #1f1b16) 14%) !important;
+}
+
+.tufted-frame table tbody tr:nth-child(even) {
+    background-color: color-mix(in srgb, var(--theme-paper-bg, #f8f5ee) 91%, var(--theme-paper-text, #1f1b16) 9%) !important;
+}
+
+.tufted-frame table tbody tr:hover {
+    background-color: color-mix(in srgb, var(--theme-paper-bg, #f8f5ee) 82%, var(--theme-paper-text, #1f1b16) 18%) !important;
+}
+
+.tufted-frame > figure[role="math"] {
+    width: 100%;
+    margin: 0;
+    padding: 0.35rem 0;
+    color: var(--theme-paper-text, #1f1b16);
+}
+
+.tufted-framed {
+    width: var(--tufted-text-width);
+    max-width: 100%;
+    margin: 1.65rem 0 1.9rem;
+    box-sizing: border-box;
+}
+
+.tufted-framed-table {
+    width: fit-content;
+    max-width: var(--tufted-text-width);
+}
+
+.tufted-framed img,
+.tufted-framed svg {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    left: 0;
+    transform: none;
+}
+
+.tufted-framed-table .tufted-frame {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.tufted-framed-table table {
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    margin: 0 auto;
+    font-size: 1.02rem;
+    line-height: 1.25;
+}
+
+.tufted-framed-table table td {
+    padding: 0.38em 0.48em;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.tufted-framed-table table td:first-child {
+    text-align: left;
+}
+
+.tufted-framed figcaption {
+    display: block;
+    float: none !important;
+    clear: both !important;
+    max-width: none !important;
+    margin-top: 0.55rem;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100%;
+    font-size: 1.05rem;
+    line-height: 1.45;
+    color: color-mix(in srgb, var(--theme-text) 68%, transparent);
+}
+
+@media (max-width: 1050px) {
+    article:not(.full-width-page) {
+        --tufted-text-width: 100%;
+        --tufted-wide-width: 100%;
+        --tufted-margin-gap: 0rem;
+        --tufted-margin-width: 100%;
+        --tufted-margin-right: 0rem;
+        --tufted-sidenote-width: 100%;
+    }
+
+}
+@media (max-width: 760px) {
+    article,
+    article.full-width-page {
+        --tufted-text-width: 100%;
+        --tufted-wide-width: 100%;
+        --tufted-margin-gap: 0rem;
+        --tufted-margin-width: 100%;
+        --tufted-margin-right: 0rem;
+        --tufted-sidenote-width: 100%;
+    }
+
+    .tufted-framed {
+        float: none;
+        clear: both;
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .tufted-framed-table table {
+        font-size: 0.98rem;
+    }
+
+}
