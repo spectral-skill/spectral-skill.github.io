@@ -2,21 +2,9 @@
  "tracking": [
   {
    "file": "dance.mp4",
-   "label": "Dance 1",
+   "label": "Dance",
    "poster": "dance-poster.jpg",
    "thumb": "thumbs/dance.jpg"
-  },
-  {
-   "file": "dance2.mp4",
-   "label": "Dance 2",
-   "poster": "dance2-poster.jpg",
-   "thumb": "thumbs/dance2.jpg"
-  },
-  {
-   "file": "dance3.mp4",
-   "label": "Dance 3",
-   "poster": "dance3-poster.jpg",
-   "thumb": "thumbs/dance3.jpg"
   },
   {
    "file": "67-imitation.mp4",

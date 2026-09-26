@@ -500,7 +500,7 @@
   {
    "id": "r1_walk_rarm_high_low",
    "title": "Walk + right arm, high to low",
-   "blurb": "Walking loop; the right-arm knob sweeps from +1.8 to \u22121.8.",
+   "blurb": "Walking loop; the right-arm direction sweeps from +1.8 to \u22121.8.",
    "base": "walk",
    "schedule": {
     "rarm": [
@@ -547,7 +547,7 @@
   {
    "id": "r4_walk_turn_rarm",
    "title": "Walk + turn + right arm raised",
-   "blurb": "Walking loop; a turn knob at \u22121.2 with the right arm raised at +1.8.",
+   "blurb": "Walking loop; the turn direction at \u22121.2 with the right arm raised at +1.8.",
    "base": "walk",
    "schedule": {
     "turn": [
@@ -604,7 +604,7 @@
   {
    "id": "r9_walk_steer",
    "title": "Walk: steering",
-   "blurb": "Walking loop; the turn knob steers left, then right. Drag it to drive.",
+   "blurb": "Walking loop; the turn direction steers left, then right. Drag it to drive.",
    "base": "walk",
    "schedule": {
     "turn": [
@@ -651,7 +651,7 @@
   {
    "id": "r7_walk_arms_out",
    "title": "Walk + arms out",
-   "blurb": "Walking loop; the arms-out knob swings both arms outward, then tucks them in.",
+   "blurb": "Walking loop; the arms-out direction swings both arms outward, then tucks them in.",
    "base": "walk",
    "schedule": {
     "arms_out": [
@@ -698,7 +698,7 @@
   {
    "id": "r6_walk_clearance",
    "title": "Walk + foot clearance",
-   "blurb": "Walking loop; the clearance knob lifts the swing foot higher, then lower.",
+   "blurb": "Walking loop; the clearance direction lifts the swing foot higher, then lower.",
    "base": "walk",
    "schedule": {
     "clearance": [
@@ -745,7 +745,7 @@
   {
    "id": "r11_walk_height_clearance",
    "title": "Walk: root height + foot clearance",
-   "blurb": "Two knobs on the walking loop: a crouched high-step, then a tall shuffle.",
+   "blurb": "Two directions on the walking loop: a crouched high-step, then a tall shuffle.",
    "base": "walk",
    "schedule": {
     "height": [
@@ -818,7 +818,7 @@
   {
    "id": "r12_walk_lateral",
    "title": "Walk: sideways drift",
-   "blurb": "Walking loop; the lateral knob adds a sideways drift, a diagonal gait the data never contains.",
+   "blurb": "Walking loop; the lateral direction adds a sideways drift, a diagonal gait.",
    "base": "walk",
    "schedule": {
     "lateral": [
@@ -865,7 +865,7 @@
   {
    "id": "r13_walk_stand",
    "title": "Walk: fade to standing",
-   "blurb": "Walking loop; the stand knob fades locomotion out and back in.",
+   "blurb": "Walking loop; the stand direction fades locomotion out and back in.",
    "base": "walk",
    "schedule": {
     "stand": [
@@ -904,7 +904,7 @@
   {
    "id": "r8_jog_speed",
    "title": "Jog: speed",
-   "blurb": "Jogging loop; the speed knob pushes the pace up, then down.",
+   "blurb": "Jogging loop; the speed direction pushes the pace up, then down.",
    "base": "jog",
    "schedule": {
     "speed": [
@@ -952,7 +952,7 @@
   {
    "id": "r10_jog_steer",
    "title": "Jog: steering",
-   "blurb": "Jogging loop; the turn knob sets the curvature.",
+   "blurb": "Jogging loop; the turn direction sets the curvature.",
    "base": "jog",
    "schedule": {
     "turn": [
@@ -1000,7 +1000,7 @@
   {
    "id": "r14_run_airplane",
    "title": "Run: arms out + speed",
-   "blurb": "Running loop with the arms-out and speed knobs held together.",
+   "blurb": "Running loop with the arms-out and speed directions held together.",
    "base": "run",
    "schedule": {
     "arms_out": [
@@ -1097,7 +1097,7 @@
   {
    "id": "r2_squat_rarm_low_high",
    "title": "Squat + right arm, low to high",
-   "blurb": "Squatting base; the right-arm knob sweeps from \u22121.0 to +1.0 (the squat already holds the shoulder high, so this row uses a smaller amplitude).",
+   "blurb": "Squatting base; the right-arm direction sweeps from \u22121.0 to +1.0 (the squat already holds the shoulder high, so this row uses a smaller amplitude).",
    "base": "squat",
    "schedule": {
     "rarm": [
@@ -1144,7 +1144,7 @@
   {
    "id": "r15_squat_depth_arms",
    "title": "Squat: depth + front raise",
-   "blurb": "Squat loop; the height knob sets the depth and the both-arms knob adds a front raise.",
+   "blurb": "Squat loop; the height direction sets the depth and the both-arms direction adds a front raise.",
    "base": "squat",
    "schedule": {
     "height": [
@@ -1209,7 +1209,7 @@
   {
    "id": "r3_turn_rarm_low_high",
    "title": "Turn + right arm, low to high",
-   "blurb": "270\u00b0 turning walk; the right-arm knob sweeps from \u22121.8 to +1.8.",
+   "blurb": "270\u00b0 turning walk; the right-arm direction sweeps from \u22121.8 to +1.8.",
    "base": "turn",
    "schedule": {
     "rarm": [
@@ -1256,7 +1256,7 @@
   {
    "id": "r16_carry_lower_turn",
    "title": "Carry: lower the load + turn",
-   "blurb": "Two-handed carry; the both-arms knob lowers the imaginary box while the turn knob steers.",
+   "blurb": "Two-handed carry; the both-arms direction lowers the imaginary box while the turn direction steers.",
    "base": "carry",
    "schedule": {
     "both": [
@@ -1321,7 +1321,7 @@
   {
    "id": "r17_stand_arms",
    "title": "Stand: arm dance",
-   "blurb": "Standing idle; the left and right arm knobs run out of phase.",
+   "blurb": "Standing idle; the left and right arm directions run out of phase.",
    "base": "stand",
    "schedule": {
     "rarm": [

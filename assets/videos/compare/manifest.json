@@ -5,19 +5,19 @@
   "cases": [
    {
     "title": "Raise the right arm",
-    "caption": "A walk edited four ways: our arm knob (a = 3), a SONIC token direction and the matched joint offset on the servo targets, all on the same walk clip, and a BFM-Zero reward prompt on BFM-Zero's own walk.",
+    "caption": "A walk steered four ways: our arm direction (a = 3), a SONIC token direction and the matched joint offset on the servo targets, all on the same walk clip, and a BFM-Zero reward prompt on BFM-Zero's own walk.",
     "file": "steer_walk_rarm.mp4",
     "poster": "steer_walk_rarm-poster.jpg"
    },
    {
     "title": "Spread the arms",
-    "caption": "Arms out while walking: our knob (a = 3), a SONIC token direction, the matched joint offset, and a BFM-Zero prompt on both shoulder rolls.",
+    "caption": "Arms out while walking: our arms-out direction (a = 3), a SONIC token direction, the matched joint offset, and a BFM-Zero prompt on both shoulder rolls.",
     "file": "steer_walk_spread.mp4",
     "poster": "steer_walk_spread-poster.jpg"
    },
    {
     "title": "Speed up",
-    "caption": "Our speed knob adds 0.33 m/s. No SONIC token direction we tried, principal or fitted to labels, reaches the speed target; BFM-Zero needs a calibrated speed prompt.",
+    "caption": "Our speed direction adds 0.33 m/s. No SONIC token direction we tried, principal or fitted to labels, reaches the speed target; BFM-Zero needs a calibrated speed prompt.",
     "file": "steer_walk_speed.mp4",
     "poster": "steer_walk_speed-poster.jpg"
    },
@@ -34,7 +34,7 @@
   "cases": [
    {
     "title": "Walk + right arm",
-    "caption": "The joint offset replays the knob run's mean joint deviation. Added to the action it overshoots the pose; on the servo target the policy cancels part of it.",
+    "caption": "The joint offset replays the steering run's mean joint deviation. Added to the action it overshoots the pose; on the servo target the policy cancels part of it.",
     "file": "forcing_walk_rarm.mp4",
     "poster": "forcing_walk_rarm-poster.jpg"
    },
@@ -46,7 +46,7 @@
    },
    {
     "title": "Walk + high steps",
-    "caption": "The foot-clearance knob raises the swing foot; copied into joint space, the same edit crouches or topples the robot.",
+    "caption": "The foot-clearance direction raises the swing foot; copied into joint space, the same change crouches or topples the robot.",
     "file": "forcing_walk_clearance.mp4",
     "poster": "forcing_walk_clearance-poster.jpg"
    },
@@ -58,7 +58,7 @@
    },
    {
     "title": "Walk + wave",
-    "caption": "A designed wave edit in the skill against a joint-space sinusoid fitted to it.",
+    "caption": "A wave made by steering the skill with a designed schedule, against a joint-space sinusoid fitted to it.",
     "file": "forcing_walk_wave.mp4",
     "poster": "forcing_walk_wave-poster.jpg"
    }
@@ -69,13 +69,13 @@
   "cases": [
    {
     "title": "Four-direction jog",
-    "caption": "Forward, backward, left and right jogs near 2 m/s, switched in 0.04 s. Neither controller falls; the RMS joint acceleration during the switches is 24.6 rad/s² for ours and 77.1 for SONIC.",
+    "caption": "Forward, backward, left and right jogs near 2 m/s, switched in 0.04 s. In this run neither controller falls; the RMS joint acceleration during the switches is 24.6 rad/s² for ours and 77.1 for SONIC.",
     "file": "chain_quad_direction.mp4",
     "poster": "chain_quad_direction-poster.jpg"
    },
    {
     "title": "Run, dance, idle",
-    "caption": "A jog, an in-place dance and a standing idle, switched in 0.04 s. Neither controller falls.",
+    "caption": "A jog, an in-place dance and a standing idle, switched in 0.04 s. In this run neither controller falls.",
     "file": "chain_run_dance_idle.mp4",
     "poster": "chain_run_dance_idle-poster.jpg"
    }

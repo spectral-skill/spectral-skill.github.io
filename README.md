@@ -1,4 +1,4 @@
-# Hierarchical Control via Spectral Skills — project page
+# Learning Expressive and Compositional Motion Representation via Spectral Skills — project page
 
 Companion website for the ICLR 2027 submission. A single full-width page
 built with the Typst + Tufted toolchain.
@@ -19,14 +19,16 @@ config in `.claude/launch.json` runs the same preview command.
 
 The page follows the ICLR 2027 submission: the teaser loop, try it (the
 in-browser demo), see it on the robot (four results), how it works (the
-overview figure, the spectral density, the exact latent response and the
-steering equation), tracking against SONIC (headline numbers, the tracking
+overview figure, the spectral density, the exact linear response of the
+predictor and the steering equation), tracking against SONIC (headline numbers, the tracking
 table, global root drift, the LAFAN1 comparison with BFM-Zero), the skill
-space (all clip codes and a composed walk outside the data, with the knob
-ladders), composition (the tiles figure, the knob catalogue, four-way steering
-against SONIC, joint offsets and BFM-Zero, knobs against joint-space forcing,
-chaining against SONIC, choreographies), language planning (latent against
-explicit prediction), and interface ablations. Each section opens with a
+space (the skills of all clips and a steered walk whose combination is rare in
+the data, with the steering ladders), composition (the tiles figure, the
+catalog of spectral directions, four-way steering against SONIC token
+directions, joint offsets and BFM-Zero prompts, spectral directions against
+joint-space forcing, chaining against SONIC, choreographies), language planning
+(predicted skills against re-encoded explicit frames at a matched re-plan
+interval), and interface ablations. Each section opens with a
 one-sentence lede that carries its claim. Proportions follow the golden ratio: the column
 is φ/2 of the viewport and splits are 1 : 1.618.
 
@@ -46,23 +48,25 @@ is φ/2 of the viewport and splits are 1 : 1.618.
   `assets/lightbox.js`: click or Enter on a showcase clip to watch it large.
   `assets/demo-embed.js`: loads the demo into its fixed box on click.
 - `assets/videos/hardware/`: real-robot clips (1080p H.264, no audio),
-  `-poster.jpg` first frames and `thumbs/` crops centred on the robot.
+  `-poster.jpg` first frames and `thumbs/` crops centered on the robot.
   `manifest.json` maps each panel (`tracking`, `chaining`, `composition`,
   `language`) to `[{file, label, poster, thumb}]`; an empty list renders a
   slim placeholder. Rebuild after editing it.
 - `assets/videos/compare/manifest.json`: three comparison players, one tab
-  per case: `steer` (ours, SONIC, joint offset, BFM-Zero on the same walk
-  edits, 2560x860), `forcing` (latent knob, joint offset on the action, on the
-  servo target, 3840x720) and `chaining` (ours and SONIC, 0.04 s switches,
+  per case: `steer` (ours, a SONIC token direction, joint offset, BFM-Zero
+  steering the same walk toward the same targets, 2560x860), `forcing`
+  (spectral direction, joint offset on the action, on the servo target,
+  3840x720) and `chaining` (ours and SONIC, 0.04 s switches,
   1280x520). Every video carries its own panel labels; `aspect` is the
   video's width / height. Cases without a file render a placeholder.
 - `assets/videos/showcase/`: Isaac PhysX renders of the four choreographies
-  (`seq_*.mp4`: skills chained by switching the code, knobs added and removed,
-  command labels burned in) and the knob ladders
+  (`seq_*.mp4`: skills chained by switching the commanded skill, spectral
+  directions added and removed, command labels burned in) and the steering
+  ladders
   (`video-card`, shown at their own aspect ratio). The source rollout of
   every comparison and showcase clip is recorded outside this repository.
   `assets/videos/demo-cover.mp4`: a seamless 15 s loop recorded from the demo
-  itself (three passes of the walking clip, knobs back at zero at the seam).
+  itself (three passes of the walking clip, steering back at zero at the seam).
 - `assets/figures/`: the paper's teaser, overview, tracking, skill-space,
   composition-tiles and BFM-Zero figures (`teaser.png`, `overview.png`,
   `global_tracking.png`, `skill_space.png`, `composition_tiles.png`,
@@ -82,18 +86,18 @@ in MuJoCo compiled to WebAssembly (`@mujoco/mujoco` 3.13), rendered with
 three.js. It fills a fixed box: the stage at the golden major width with the
 instruction bar at its foot, and a panel whose tabs and footer stay put while
 its body scrolls, so switching modes never resizes anything. Three modes.
-*Knobs*: pick a base skill (walk, jog, run, walk back, squat, turn, carry,
-stand), then one of its seventeen compositions; one robot follows the clip's
-recorded skill stream plus the knob edits `z' = z + Σ aₖ uₖ`, and the visitor
-drags a knob or lets it follow the row's schedule (rows on short loops carry
-a `period` so the schedule runs on row time). *Mix*: up to three skill codes
+*Steer*: pick a base skill (walk, jog, run, walk back, squat, turn, carry,
+stand), then one of the seventeen compositions; one robot follows the clip's
+recorded skill stream steered along spectral directions, `z' = z + Σ aₖ uₖ`,
+and the visitor drags a direction's slider or lets it follow the row's schedule (rows on short loops carry
+a `period` so the schedule runs on row time). *Mix*: up to three skills
 mixed as `z = Σ wᵢ zᵢ(t)`, weights set on a triangle pad. *Chain*: click
 motions to append them; each blends in over the switch overlap (a slider from
 a 2-tick cut to a 60-tick fade), and "loop the sequence" cycles through the
 chain. In every mode a push row shoves the pelvis at 0.3 to 2.0 m/s and the
-instruction bar maps a few words to knobs, a composition or a queued skill
-(`phrases` in `rows.json`). Every row, mix preset and push was rehearsed on
-the clean plant with `work/compose_test.py`; the jog and run loops
+instruction bar maps a few words to spectral directions, a composition or a queued skill
+(`phrases` in `rows.json`). Every row, mix preset and push was rehearsed in
+the noise-free MuJoCo deployment simulator with `work/compose_test.py`; the jog and run loops
 (`jog_ff_loop_180_R_002_A259`, 135 ticks, 1.5 m/s; `run_loop_180_R_002_A332`,
 62 ticks, 2.3 m/s) were chosen with `work/jog_eval.py` and checked against
 every demo use with `work/jog_check.py`. Data and model fetches carry the
@@ -103,7 +107,7 @@ load from jsDelivr, pinned by version; everything else is static under
 
 - `data/bundle.json`: observation and action contracts of the bundle, with
   provenance stripped. `data/policy.onnx`: fp16 weights, fp32 io (20 MB).
-- `data/base_*.f32`: per-tick skill code `[T, 64]` per base clip (`walk` is
+- `data/base_*.f32`: per-tick skill `[T, 64]` per base clip (`walk` is
   `walk_ff_loop_180_R_002_A256_M`; `walkA`, `walkB` and `walkstop` are the
   alternatives);
   `data/ref_*.f32`: the reference pose `[T, 36]` per tick (root pos, root quat
@@ -112,24 +116,24 @@ load from jsDelivr, pinned by version; everything else is static under
 - `data/skills.json` + `data/skills/*.f32`: the chaining palette, fifteen
   clips encoded offline the same way (walk, jog, run, sprint, walk backward,
   side steps, turn, carry, stand, crouch, squat, wave, salute, clap, reach).
-- `data/rows.json`, `data/knobs.json`: the seven rows with their knob
-  schedules and slider limits, and the eight unit knob directions.
+- `data/rows.json`, `data/knobs.json`: the seventeen rows with their steering
+  schedules and slider limits, and the ten unit spectral directions.
 - `model/g1_29dof.xml` + `model/meshes/`: the G1 MJCF with motor actuators
   rewritten as general actuators (unit gain at compile time; force limits and
   ctrl limits baked in because the WASM bindings cannot set byte arrays), and
   the STL meshes decimated to 15 % and stored binary (3 MB).
 
 The tick loop in `demo.js` ports the deployment runtime (simulation backend,
-observation assembly, latent publisher at hold 1, phase `[0, 1]`, and the
+observation assembly, skill publisher at hold 1, phase `[0, 1]`, and the
 low-level tracker). `work/refsim.py` is the same port in Python; it reproduces
 the runtime's reference rollout exactly, `work/bake_model.py`
 regenerates the web MJCF and checks it, and the browser rollout matches the
-Python fp16 rollout to five decimals. `work/chain_test.py` runs chains on the
-same plant (all fifteen skills loop and enter or leave walking without a fall
+Python fp16 rollout to five decimals. `work/chain_test.py` runs chains in the
+same simulator (all fifteen skills loop and enter or leave walking without a fall
 at overlaps 5, 15 and 30). Regenerate the data files with the scripts in
 `work/`; the source tables are kept outside this repository.
 
-Plant parameters (kp/kd, armature, joint-limit solref/solimp, zero joint
+Simulator parameters (kp/kd, armature, joint-limit solref/solimp, zero joint
 damping) are written after compiling, as the runtime does: baking them into
 the XML changes MuJoCo's compile-time derived terms and drifts the rollout.
 
@@ -171,8 +175,8 @@ far below GitHub's 100 MB limit.
 
 Numbers and tables are transcribed from the ICLR 2027 submission
 (`iclr27/text/results.tex`, `appendix.tex` and the `app_*.tex` appendix
-sections of the paper repo): tracking (tab:tracking_main), knob catalogue
-(tab:knob-catalogue), language planning (tab:planner-interface), ablations
+sections of the paper repo): tracking (tab:tracking_main), catalog of spectral
+directions (tab:knob-catalogue), language planning (tab:planner-interface), ablations
 (sec:ablation), LAFAN1 against BFM-Zero (app_lafan1), joint-offset forcing
 (app_composition_baselines, app_composition_rigor). Composition and
 comparison videos are single-seed renders: ours and the joint offsets in Isaac

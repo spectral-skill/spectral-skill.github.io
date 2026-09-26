@@ -1031,7 +1031,7 @@ async function main() {
           set.push(`${KNOB_LABELS[k][0]} ${val >= 0 ? '+' : ''}${val}`);
         }
       }
-      phraseOut.textContent = set.length ? set.join(', ') : `no knob for “${text.trim()}”`;
+      phraseOut.textContent = set.length ? set.join(', ') : `no direction for “${text.trim()}”`;
     }
     $('phrase-go').addEventListener('click', () => sayPhrase(phraseIn.value));
     phraseIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') sayPhrase(phraseIn.value); });
@@ -1110,7 +1110,7 @@ async function main() {
         + (sim.lastPush && sim.tick - sim.lastPush.at < 50 ? `<span>push</span><b>from the ${sim.lastPush.from}</b>` : '')
         + `<span>pelvis</span><b>${sim.fell ? 'fell, restarting' : sim.robot.baseHeight.toFixed(2) + ' m'}</b>`
         + `<span>tick</span><b>${tickMs.toFixed(1)} ms · ${fps.toFixed(0)} fps</b>`;
-      status.textContent = !playing ? 'paused' : sim.mode === 'chain' ? `chaining: ${sim.chainLabel}` : sim.mode === 'mix' ? 'mixing skill codes' : (sim.sweep && !sim.primary.some((k) => sim.manual[k] != null) ? 'sweeping the row’s schedule' : 'your knob setting');
+      status.textContent = !playing ? 'paused' : sim.mode === 'chain' ? `chaining: ${sim.chainLabel}` : sim.mode === 'mix' ? 'mixing skills' : (sim.sweep && !sim.primary.some((k) => sim.manual[k] != null) ? 'sweeping the row’s schedule' : 'your slider setting');
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
