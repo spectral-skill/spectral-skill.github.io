@@ -177,7 +177,7 @@
   ]
 ]
 
-// Studio-lit showcase clip (Isaac PhysX replay of a plant take). The caption
+// Studio-lit showcase clip (Isaac PhysX replay of a deployment-simulator run). The caption
 // sits on the video; a click opens it large (assets/lightbox.js).
 #let showcase(name, title, caption, feature: false) = html.figure(class: "show-card" + if feature { " is-feature" } else { "" })[
   #html.elem("video", attrs: (src: "/assets/videos/showcase/" + name + ".mp4", poster: "/assets/videos/showcase/" + name + "-poster.jpg", muted: "", loop: "", playsinline: "", preload: "none", "data-autoplay": "true", "data-lightbox": "true", title: "Click to enlarge"))
@@ -283,16 +283,27 @@
     #section("method", [Method], lede: [A spectral skill is a 64-D summary of a 0.2 s motion segment, learned by predicting the motion that follows. It enters the predictor only through an affine map.])
     #figure-card(
       "/assets/figures/overview.png",
-      alt: "Method overview. (a) Along time, a past context X, an encoded segment B and a future Y; F_theta embeds X, the encoder maps B to the skill, mu_theta embeds Y, and the model scores the future with P_theta(dY | X, Z) proportional to exp of the inner product of F_theta(X) transposed times (A Z + b) with mu_theta(Y), times nu(dY). (b) One interface for tracking, language-conditioned planning and steering.",
+      alt: "Method overview. (a) Along time, three consecutive windows: a context X spanning P frames, a segment B spanning H frames and a continuation Y spanning L frames; F_theta embeds X, the encoder E_psi maps B to the skill z, mu_theta embeds Y, and the model scores the continuation with P_theta(dY | X, Z) proportional to exp of the inner product of F_theta(X) transposed times (A Z + b) with mu_theta(Y), times nu(dY), affine in Z. (b) One interface: a skill from a reference motion through the encoder, a chunk of skills from a language planner, or a base skill steered along spectral directions (arm, speed, turn) goes to one controller that outputs actions a from observations o.",
       title: [Predictive spectral skills as a shared command interface],
-      caption: [(a) The encoder is trained with a factorized diffusion model that predicts the next motion from the current context and the skill. (b) The same frozen controller takes skills from reference tracking, from a language planner, or from a base skill steered along spectral directions.],
+      caption: [(a) A context $X$ ($P$ frames), a segment $B$ ($H$ frames) and a continuation $Y$ ($L$ frames). The encoder maps $B$ to a skill $z$ and is trained with a factorized diffusion model that predicts $Y$ from $X$ and $z$. (b) The same frozen controller takes skills from reference tracking, from a language planner, or from a base skill steered along spectral directions.],
       size: (2600, 834),
     )
     #html.div(class: "split golden")[
       #html.div(class: "prose")[
-        #html.p[An encoder $E_psi$ maps a 10-frame segment $B$ to a skill $z$. A spectral model scores the motion $Y$ that follows a context $X$:]
-        $ bb(P)_theta (d Y mid(|) X, cal(Z)) prop exp lr(chevron.l F_theta (X)^top (bold(A) cal(Z) + bold(b)), mu_theta (Y) chevron.r) nu(d Y) $
-        #html.p[The skill enters only through $bold(A) cal(Z) + bold(b)$, so the predictor's response to steering the skill is exactly linear. At a fixed context $xi$ the Jacobian $J_xi = partial hat(Y)_xi slash partial z$ does not depend on $z$, and the eigenvectors $v_k$ of the response Gram $C = 1/N sum_i J_(xi_i)^top J_(xi_i)$, ranked by predicted response energy rather than behavioral importance, are the spectral directions along which a skill is steered:]
+        #html.p[Each sample cuts a motion into a context $X$ of $P$ frames, a segment $B$ of $H$ frames and a continuation $Y$ of $L$ frames; the encoder maps the segment to a skill:]
+        $ X_k &= x_(t_k - P + 1 : t_k), quad B_k = x_(t_k : t_k + H - 1), \
+          Y_k &= x_(t_k + H : t_k + H + L), quad z_k = E_psi (B_k) $
+        #html.p[A spectral model scores the continuation given the context and the skill:]
+        $ & bb(P)_theta (d Y mid(|) X, cal(Z)) \
+          & quad prop exp lr(chevron.l F_theta (X)^top (bold(A) cal(Z) + bold(b)), mu_theta (Y) chevron.r) nu(d Y) $
+        #html.p[It is learned by denoising $Y^tau = alpha_tau Y + sigma_tau epsilon$ with a noise predictor of the same factorized form:]
+        $ D_theta (X, z, Y^tau, tau) &= M_theta (Y^tau, tau)^top F_theta (X)^top (bold(A) z + bold(b)), \
+          cal(L)_"pred" &= bb(E) [ norm(D_theta (X, z, Y^tau, tau) - epsilon)^2 ] $
+        #html.p[The skill enters only through $bold(A) z + bold(b)$. At a fixed context $xi = (X, Y^tau, tau)$, the response of the denoised prediction $hat(Y)_xi$ to the skill is therefore exact and does not depend on $z$:]
+        $ J_xi = (partial hat(Y)_xi) / (partial z) = - sigma_tau / alpha_tau M_theta (Y^tau, tau)^top F_theta (X)^top bold(A) $
+        #html.p[The eigenvectors $v_k$ of the response Gram $C$ over $N$ contexts are the spectral directions: orthonormal, each maximizing the mean squared predicted response $v^top C v$ among the directions orthogonal to the earlier ones. They are ranked by predicted response, not by usefulness.]
+        $ C = 1/N sum_(i=1)^N J_(xi_i)^top J_(xi_i), quad C v_k = lambda_k v_k $
+        #html.p[A base skill is steered by adding directions with time-varying amplitudes:]
         $ z_t^"steer" = z_t^"base" + V_cal(K) eta(t) $
         #html.p[A 50 Hz controller, trained with PPO on the frozen encoder, executes skills. The exactness holds for the predictor; how the robot responds is measured.]
       ]
@@ -300,7 +311,7 @@
         #html.dt[Robot]#html.dd[29-DoF Unitree G1; Isaac Lab, 200 Hz physics, 50 Hz control]
         #html.dt[Skill]#html.dd[one 64-D continuous skill per 10-frame window, encoder frozen after pretraining]
         #html.dt[Predictor]#html.dd[bilinearly factorized conditional diffusion model]
-        #html.dt[Controller]#html.dd[PPO, $5 times 10^10$ simulated frames for the tracking results; composition, chaining, the robot and the demo use a deployment version trained further, to $8.95 times 10^10$ frames, with hardware-oriented regularization and extra domain randomization (encoder unchanged); the planning study uses earlier 256-D and 64-D FSQ skill controllers from an interface study, not the affine spectral model]
+        #html.dt[Controller]#html.dd[PPO, $5 times 10^10$ simulated frames for the tracking results; composition, chaining, the robot and the demo use a deployment version trained further, to $8.95 times 10^10$ frames, with hardware-oriented regularization and extra domain randomization (encoder unchanged); the planning study uses an earlier 256-D skill controller and a 38-D explicit controller from an interface study, not the affine spectral model]
         #html.dt[Planner]#html.dd[conditional flow matching (GR00T action-head architecture) over skill chunks, from language and robot history]
       ]
     ]
@@ -338,16 +349,16 @@
     #html.p(class: "demo-note")[On LAFAN1, trained on the same 40 clips as BFM-Zero, our controller completes 17 of the 40 clips against none for BFM-Zero, with 35.7 against 72.0 mm local error over the first 15 s. Each method runs in its own simulator.]
 
     // ------------------------------------------------------------ structure
-    #section("structure", [The skill space], lede: [The skills of 129,785 motions group by behavior. Steering along spectral directions moves a walk out of every walking group, while its nearest data stay plain walks: the composition is not retrieved.])
+    #section("structure", [The skill space], lede: [The skills of 129,785 motions group by behavior. Steering along spectral directions moves a walk away from the data, step by step, and the walk returns to the data when the steering is released.])
     #figure-card(
       "/assets/figures/skill_space.png",
-      alt: "Five panels: t-SNE of the skills of all clips, colored by action; the walking region; a walk projected onto the arm and turn directions as it is steered along arm, turn and foot-clearance directions; the nearest corpus motions per stage; and the distance of the executed motion to the corpus.",
-      title: [Steering composes skills that are rare in the data],
-      caption: [(a) Skills of all 129,785 clips (t-SNE), colored by action. (b) Walking region. (c) A walk steered along arm, turn and foot-clearance directions in sequence. (d) Nearest 20 corpus motions per stage; hatched: executed motion. (e) Distance of the executed motion to the corpus; numbers: corpus windows that show the combination, of 1.7 million.],
-      size: (1655, 345),
+      alt: "Four panels. (a) t-SNE map of the skills of all 129,785 clips, colored by motion kind (walk, jog, jump, dance, crawl, stand). (b) The walking corner of the map, with forward, sideways, turning and arm-action walks. (c) A walk steered along the arm, turn and high-step directions, projected onto the arm and turn directions, over contours of corpus walks that raise an arm, turn, or both. (d) Distance from the robot's motion, encoded again, to the nearest corpus skill over time; it rises with each added direction and drops back when the steering is released, while the unsteered walk (dashed) stays flat.",
+      title: [Steering composes skills rarely seen in the data],
+      caption: [(a) Map of all 129,785 clips (t-SNE), colored by motion kind. (b) Walking corner. (c) A walk steered along the arm, turn and high-step directions in sequence, shown on the arm and turn directions; contours: corpus walks that raise an arm or turn. (d) Distance from the robot's motion, encoded again, to the nearest corpus skill over time; dashed: unsteered.],
+      size: (2000, 413),
     )
     #html.div(class: "video-pair")[
-      #video-card("walk_ladder", "1280 / 966", [Walk: directions added, then released], [Right arm, turn and high steps are added to a 20 s walk one at a time (a = 2, 1.2, 1.2) and released together. Only 21 of 1.7 million one-second data windows show all three at once.])
+      #video-card("walk_ladder", "1280 / 966", [Walk: directions added, then released], [Right arm, turn and high steps are added to a 20 s walk one at a time (a = 2, 1.2, 1.2) and released together.])
       #video-card("jog_ladder", "1280 / 966", [Jog: the same steering ladder], [The same steering schedule on a jog.])
     ]
 
@@ -355,10 +366,10 @@
     #section("composition", [Composition], lede: [Steering a base skill along one spectral direction changes one attribute while the base skill continues. The directions are computed from the trained model, without labels or retraining; what each one does is measured by running it.])
     #figure-card(
       "/assets/figures/composition_tiles.png",
-      alt: "Tiles of rendered motion: rows walk, jog, squat and backward walk; columns base, right arm up, high steps, turn, and arm plus turn.",
+      alt: "Tiles of rendered motion: rows walk, jog, squat and backward walk; columns base, right arm, high steps, turn, and arm plus turn.",
       title: [One controller, many composed skills],
       caption: [Four base skills, each steered along the right-arm direction, high steps, a turn, and arm and turn together. Three poses from each executed run, older ones faded. Isaac PhysX.],
-      size: (3394, 638),
+      size: (2600, 497),
     )
     #finding(none, [Catalog of spectral directions], [Of the 64 directions, the leading ones are arm gestures and later ones mostly turn the robot. Under a strict test (both signs, correlation with the prediction at least 0.7, at least 60 % of the change on the intended body part), 8 to 12 directions qualify per base and amplitude in a MuJoCo deployment simulator with sensor noise. For three tested pairs, the response to a pair agrees with the sum of the single responses (cosine 0.992 to 0.996; 0.976 for a three-direction case); additivity degrades when several directions overlap.])[
       #table(
@@ -398,21 +409,21 @@
     ]
 
     // -------------------------------------------------------------- planning
-    #section("planning", [Language planning], lede: [In a planning study with an earlier 256-D skill controller (not the affine spectral model), a language planner that predicts skills reaches 91.1 % closed-loop success against 77.1 % when it predicts explicit frames that are re-encoded, at the same re-plan interval (N = 10) and with the same planner, data and budget. Global error is 230 against 425 mm.])
-    #finding(none, [Predict the skill, not the trajectory], [A language-conditioned planner sees the instruction and the achieved robot states and predicts the next skill chunk. Predicting skills is compared with predicting an explicit root-and-joint trajectory that the frozen encoder re-encodes, and with an explicit tracker without encoder. $N$: re-plan interval in control steps; compare routes at the same $N$. These rows use an earlier 256-D continuous skill controller from an interface study, not the affine spectral model; with a 64-D FSQ skill controller from the same study (hold 10) the gap is smaller: 90.4 % success for predicted skills with temporal ensembling (87.7 % without) against 90.2 % for explicit re-encoding.])[
+    #section("planning", [Language planning], lede: [A language planner that predicts skills reaches 91.1~% closed-loop success against 77.1~% for a planner whose predicted frames are re-encoded, at matched N~=~10 with the same planner architecture and budget; at N~=~1 the order reverses. The controllers come from an earlier interface study, not the affine spectral model.])
+    #finding(none, [Skills or frames as the planner's output], [A language-conditioned planner sees the instruction and the achieved robot states and samples 30 skills; the controller executes the first $N$, then the planner is called again. Predicting skills is compared with predicting explicit frames that the frozen encoder re-encodes, and with an explicit controller without encoder. At matched $N = 10$, skills lower MPJPE-L by 29~% and raise success from 77.1~% to 91.1~% relative to re-encoded frames. At $N = 1$ the order reverses: 50.76 against 41.64~mm and 84.3~% against 94.5~%. The controllers are from an earlier interface study, not the affine spectral model. 560 episodes on the 28 training instruction-motion pairs.])[
       #table(
-        columns: 5,
-        table.header([Route], [$N$], [MPJPE-L ↓], [MPJPE-G ↓], [SR ↑]),
-        table.cell(colspan: 5)[_Earlier continuous skill controller (256-D)_],
-        [Oracle skills], [–], [17.19], [51.7], [1.000],
-        ..ours([Skills], [30], [38.41], [251.2], [0.914]),
-        ..ours([Skills], [10], [42.83], [230.2], [0.911]),
-        [Explicit, re-encoded], [10], [60.19], [425.1], [0.771],
-        [Explicit, re-encoded], [21], [88.64], [796.8], [0.546],
-        table.cell(colspan: 5)[_Explicit tracker (38-D × 30, no encoder)_],
-        [Oracle], [–], [17.64], [–], [1.000],
-        [Explicit → explicit], [10], [116.46], [704.9], [0.525],
-        [Explicit → explicit], [30], [117.42], [707.1], [0.516],
+        columns: 4,
+        table.header([Route], [$N$], [MPJPE-L ↓], [SR ↑]),
+        table.cell(colspan: 4)[_Skill controller (256-D)_],
+        [Oracle], [–], [17.19], [1.000],
+        ..ours([Skills (140 episodes)], [1], [50.76], [0.843]),
+        ..ours([Skills], [10], [42.83], [0.911]),
+        ..ours([Skills], [30], [38.41], [0.914]),
+        [Re-encoded frames], [1], [41.64], [0.945],
+        [Re-encoded frames], [10], [60.18], [0.771],
+        [Re-encoded frames], [21], [88.64], [0.546],
+        table.cell(colspan: 4)[_Explicit controller (38-D frame, no encoder)_],
+        [Explicit frames], [10], [116.46], [0.525],
       )
     ]
 
