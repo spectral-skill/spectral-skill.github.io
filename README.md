@@ -1,6 +1,6 @@
 # Learning Expressive and Compositional Motion Representation via Spectral Skills — project page
 
-Companion website for the ICLR 2027 submission. A single full-width page
+Companion website for the submission. A single full-width page
 built with the Typst + Tufted toolchain.
 
 ## Build and preview
@@ -17,7 +17,7 @@ config in `.claude/launch.json` runs the same preview command.
 
 ## Layout
 
-The page follows the ICLR 2027 submission: the teaser loop, try it (the
+The page follows the submission: the teaser loop, try it (the
 in-browser demo), see it on the robot (four results), how it works (the
 overview figure, the spectral density, the exact linear response of the
 predictor and the steering equation), tracking against SONIC (headline numbers, the tracking
@@ -29,19 +29,27 @@ directions, joint offsets and BFM-Zero prompts, spectral directions against
 joint-space forcing, chaining against SONIC, choreographies), language planning
 (predicted skills against re-encoded explicit frames at a matched re-plan
 interval), and interface ablations. Each section opens with a
-one-sentence lede that carries its claim. Proportions follow the golden ratio: the column
-is φ/2 of the viewport and splits are 1 : 1.618.
+one-sentence lede that carries its claim, set beside the heading. Proportions
+follow the golden ratio: the column is φ/2 of the viewport (capped on very wide
+screens) and splits are 1 : 1.618. Colour carries one meaning: the accent blue
+is the blue the paper's figures use for our method, the ochre the one they use
+for the baseline.
 
 - `content/index.typ`: the page, with its components defined at the top
   (`section`, `hw-panel`, `compare-panel`, `video-card`, `showcase`,
   `cluster-card`, `finding`, `stat`). The page is anonymous for double-blind
-  review; author information is added back for the camera-ready version.
+  review and names no venue; author and venue information is added back for
+  the camera-ready version.
   `paper-url`, `arxiv-url` and `code-url` are `none` until the artifacts
   exist; the buttons render disabled until then.
-- `config.typ`: site title, in-page navigation, footer, stylesheet list.
-- `assets/project.css`: the page-specific layout on top of the base theme: page frame, hero, demo embed, robot panels, stat band, skill space,
-  comparisons, showcase grid, ablation findings, lightbox, on top of
-  `tufted.css`, `theme.css` and `custom.css`.
+- `config.typ`: site title, the short name in the navigation bar, in-page
+  navigation, footer, stylesheet list.
+- `assets/project.css`: the page's palette (light and dark) and layout on top
+  of `tufted.css`, `theme.css` and `custom.css`: page frame, navigation bar,
+  hero, demo embed, robot panels, stat band, skill space, comparisons,
+  showcase grid, findings and their tables, lightbox.
+- `assets/page-nav.js`: the navigation bar stays at the top and marks the
+  chapter being read.
 - `assets/media-lazy.js`: viewport-driven autoplay (nothing autoplays under
   `prefers-reduced-motion`). `assets/clip-picker.js`: the robot panels'
   thumbnail rails (clips play in turn) and the comparison tabs.
@@ -173,8 +181,8 @@ far below GitHub's 100 MB limit.
 
 ## Provenance of the numbers
 
-Numbers and tables are transcribed from the ICLR 2027 submission
-(`iclr27/text/results.tex`, `appendix.tex` and the `app_*.tex` appendix
+Numbers and tables are transcribed from the submission
+(`text/results.tex`, `appendix.tex` and the `app_*.tex` appendix
 sections of the paper repo): tracking (tab:tracking_main), catalog of spectral
 directions (tab:knob-catalogue), language planning (tab:planner-interface), ablations
 (sec:ablation), LAFAN1 against BFM-Zero (app_lafan1), joint-offset forcing

@@ -1,7 +1,7 @@
 #import "../config.typ": template, tufted
 
 // Double-blind review: the page names no authors, affiliations or links that
-// identify them. Author information is added back for the camera-ready version.
+// identify them, and no venue. Both are added back for the camera-ready version.
 
 // Placeholder links; fill in when the artifacts exist.
 #let paper-url = none
@@ -14,15 +14,15 @@
   lang: "en",
   full-width-page: true,
   image-path: "/assets/figures/banner.png",
-  js-scripts: ("/assets/media-lazy.js", "/assets/demo-embed.js", "/assets/clip-picker.js", "/assets/lightbox.js"),
+  js-scripts: ("/assets/page-nav.js", "/assets/media-lazy.js", "/assets/demo-embed.js", "/assets/clip-picker.js", "/assets/lightbox.js"),
 )
 
 // ---------------------------------------------------------------------------
 // Page components
 // ---------------------------------------------------------------------------
 
-#let action(href, label, icon: none, secondary: false) = {
-  let cls = "paper-btn" + if secondary { " is-secondary" } else { "" }
+#let action(href, label, icon: none, secondary: false, primary: false) = {
+  let cls = "paper-btn" + if secondary { " is-secondary" } else { "" } + if primary { " is-primary" } else { "" }
   if href == none {
     html.span(class: cls + " is-disabled", title: "Coming soon")[
       #if icon != none { html.span(class: "proj-icon " + icon)[] }
@@ -41,17 +41,29 @@
   }
 }
 
-// A chapter: heading plus a one-sentence lede. The lede carries the claim of
-// the section, so a reader who only skims headings and ledes gets the story.
-#let section(id, title, lede: none) = {
-  html.h2(id: id)[#title]
-  if lede != none { html.p(class: "lede")[#lede] }
-}
+// A chapter: heading on the left, a one-sentence lede on the right. The lede
+// carries the claim of the section, so a reader who only skims headings and
+// ledes gets the story. The id sits on the wrapper; assets/page-nav.js marks
+// the matching navigation link while the chapter is being read.
+#let section(id, title, lede: none) = html.div(class: "section-head" + if lede == none { " is-plain" } else { "" }, id: id)[
+  #html.h2[#title]
+  #if lede != none { html.p(class: "lede")[#lede] }
+]
 
-// Headline number with its comparison line.
-#let stat(value, unit, label, versus) = html.div(class: "stat")[
+// Headline number with its comparison line. `pair` is (ours, baseline) in the
+// same unit; it draws two bars to scale, in the colours the paper's figures
+// use for the two methods.
+#let stat(value, unit, label, versus, pair: none, baseline: "SONIC") = html.div(class: "stat")[
   #html.div(class: "stat-value")[#value#html.small[#unit]]
   #html.div(class: "stat-label")[#label]
+  #if pair != none {
+    let top = calc.max(pair.at(0), pair.at(1))
+    let width(v) = "--w: " + str(calc.round(100 * v / top, digits: 1)) + "%;"
+    html.elem("div", attrs: (class: "stat-bars", "aria-hidden": "true"))[
+      #html.div(class: "stat-bar is-ours")[#html.span(class: "stat-bar-name")[Ours]#html.span(class: "stat-bar-track")[#html.span(class: "stat-bar-fill", style: width(pair.at(0)))[]]]
+      #html.div(class: "stat-bar is-other")[#html.span(class: "stat-bar-name")[#baseline]#html.span(class: "stat-bar-track")[#html.span(class: "stat-bar-fill", style: width(pair.at(1)))[]]]
+    ]
+  }
   #html.div(class: "stat-versus")[#versus]
 ]
 
@@ -210,12 +222,11 @@
 // Bold every cell of a table row.
 #let ours(..cells) = cells.pos().map(c => [*#c*])
 
-#let bibtex = "@inproceedings{anonymous2027spectralskills,
-  title     = {Learning Expressive and Compositional Motion Representation via Spectral Skills},
-  author    = {Anonymous},
-  booktitle = {Submitted to the International Conference on Learning Representations (ICLR)},
-  year      = {2027},
-  note      = {Under review}
+#let bibtex = "@misc{anonymous2027spectralskills,
+  title  = {Learning Expressive and Compositional Motion Representation via Spectral Skills},
+  author = {Anonymous},
+  year   = {2027},
+  note   = {Submitted, under review}
 }"
 
 // ---------------------------------------------------------------------------
@@ -229,17 +240,18 @@
 
     // ----------------------------------------------------------------- hero
     #html.div(class: "paper-hero")[
-      #html.span(class: "paper-kicker")[Under review at ICLR 2027]
-      #html.h1(class: "paper-title")[Learning Expressive and Compositional Motion Representation via Spectral Skills]
+      #html.span(class: "paper-kicker")[Submitted #html.span(class: "dot")[·] under review]
+      #html.h1(class: "paper-title")[Learning Expressive and Compositional Motion Representation via #html.span(class: "title-accent")[Spectral Skills]]
       #html.p(class: "paper-subtitle")[
         What should a high-level behavior model send to a whole-body controller? We learn the command, a spectral skill, by predicting how motion continues. One frozen controller then tracks diverse motion, follows a language planner, and composes new behaviors by steering a base skill along spectral directions.
       ]
       #html.p(class: "paper-byline")[Anonymous authors #html.span(class: "dot")[·] double-blind review]
       #html.div(class: "paper-actions")[
+        #action("#demo", [Live demo], icon: "icon-play", primary: true)
+        #action("#hardware", [Robot videos], icon: "icon-video")
         #action(paper-url, [Paper], icon: "icon-paper")
         #action(arxiv-url, [arXiv], icon: "icon-arxiv")
         #action(code-url, [Code], icon: "icon-project")
-        #action("#hardware", [Robot videos], icon: "icon-video", secondary: true)
         #action("#bibtex", [BibTeX], secondary: true)
       ]
     ]
@@ -321,10 +333,10 @@
     #html.div(class: "stat-band")[
       #html.p(class: "stat-band-label")[Same setting and clips as SONIC v1.1, 4,096-motion set]
       #html.div(class: "stat-row")[
-        #stat([70.5], [mm], [global joint error, MPJPE-G], [SONIC: 187.9 mm])
-        #stat([20.5], [mm], [local joint error, MPJPE-L], [SONIC: 26.7 mm])
-        #stat([98.3], [%], [success rate], [SONIC: 98.9 %])
-        #stat([≈12], [×], [fewer simulated frames], [5×10¹⁰ vs 6.3×10¹¹ reported for SONIC's largest tracker])
+        #stat([70.5], [mm], [global joint error, MPJPE-G], [SONIC: 187.9 mm], pair: (70.5, 187.9))
+        #stat([20.5], [mm], [local joint error, MPJPE-L], [SONIC: 26.7 mm], pair: (20.5, 26.7))
+        #stat([98.3], [%], [success rate], [SONIC: 98.9 %], pair: (98.3, 98.9))
+        #stat([≈12], [×], [fewer simulated frames], [5×10¹⁰ vs 6.3×10¹¹ reported for SONIC's largest tracker], pair: (5, 63))
       ]
     ]
     #finding(none, [Where the gap comes from], [SONIC reproduces body configurations well but drifts from the commanded trajectory: root drift is 98 % of its squared global error, and its root error grows at 36 mm/s against 10 mm/s for ours. Matched-budget ablations point to predictive supervision as the main source of the gain: an encoder of the same architecture trained by reconstruction keeps local accuracy but has 2.8 times the global error.])[

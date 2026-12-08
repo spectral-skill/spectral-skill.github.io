@@ -13,6 +13,9 @@
 #let tufted-web(
   header-links: (:),
 
+  /// Short site name shown at the left of the navigation; links to the top.
+  nav-brand: none,
+
   // Meta data
   title: "",
   author: none,
@@ -58,7 +61,7 @@
 
   set text(lang: lang)
 
-  let asset-version = "20260925a"
+  let asset-version = "20261208a"
   let is-full-width-page = full-width-page or wide
   let versioned-asset(path) = {
     if path.starts-with("/") and not path.contains("?v=") {
@@ -134,8 +137,13 @@
           if header-links != none and header-links.len() > 0 {
             html.nav(
               class: "site-nav",
-              for (href, title) in header-links {
-                html.a(href: href, title)
+              {
+                if nav-brand != none {
+                  html.a(href: "#top", class: "nav-brand", nav-brand)
+                }
+                for (href, title) in header-links {
+                  html.a(href: href, title)
+                }
               },
             )
           }

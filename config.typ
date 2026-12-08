@@ -20,6 +20,8 @@
     "#bibtex": "BibTeX",
   ),
 
+  nav-brand: "Spectral Skills",
+
   website-title: "Learning Expressive and Compositional Motion Representation via Spectral Skills",
   /// Kept empty while the submission is under double-blind review.
   author: none,
@@ -31,7 +33,9 @@
   feed-dir: (),
 
   header-elements: (),
-  footer-elements: ("Under review at ICLR 2027.",),
+  footer-elements: (
+    [#html.span(class: "footer-note")[Spectral Skills #html.span(class: "dot")[·] Submitted, under review] #html.a(class: "footer-top", href: "#top")[Back to top ↑]],
+  ),
 
   /// Site-wide stylesheets on top of the Tufted base (tufte.css, tufted.css,
   /// theme.css are always loaded by the template).
