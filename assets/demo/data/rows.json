@@ -4,7 +4,7 @@
    "motion": "squat_001_A360__f0_400",
    "ticks": 400,
    "code": "base_squat.f32",
-   "ref": "ref_squat.f32",
+   "ref": null,
    "start_pose": [
     3.999999989900971e-06,
     3.000000106112566e-06,
@@ -49,7 +49,7 @@
    "motion": "turn_walk_270_002_A056",
    "ticks": 391,
    "code": "base_turn.f32",
-   "ref": "ref_turn.f32",
+   "ref": null,
    "start_pose": [
     0.0,
     1.9999999949504854e-06,
@@ -94,7 +94,7 @@
    "motion": "walk_backward_loop_003_A035_M__f0_400",
    "ticks": 400,
    "code": "base_backward.f32",
-   "ref": "ref_backward.f32",
+   "ref": null,
    "start_pose": [
     9.999999974752427e-07,
     9.999999974752427e-07,
@@ -139,7 +139,7 @@
    "motion": "walk_forward_stop_002_A042__f0_300",
    "ticks": 300,
    "code": "base_walkstop.f32",
-   "ref": "ref_walkstop.f32",
+   "ref": null,
    "start_pose": [
     9.999999974752427e-07,
     0.0,
@@ -184,7 +184,7 @@
    "motion": "walk_forward_loop_003_A037",
    "ticks": 502,
    "code": "base_walkA.f32",
-   "ref": "ref_walkA.f32",
+   "ref": null,
    "start_pose": [
     0.0,
     0.0,
@@ -229,7 +229,7 @@
    "motion": "walk_ff_loop_180_R_002_A256_M",
    "ticks": 277,
    "code": "base_walk.f32",
-   "ref": "ref_walk.f32",
+   "ref": null,
    "start_pose": [
     7.427297532558441e-08,
     5.960464477539062e-07,
@@ -274,7 +274,7 @@
    "motion": "walk_forward_loop_001_A030",
    "ticks": 361,
    "code": "base_walkB.f32",
-   "ref": "ref_walkB.f32",
+   "ref": null,
    "start_pose": [
     9.999999974752427e-07,
     -9.999999974752427e-07,

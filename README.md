@@ -117,10 +117,8 @@ load from jsDelivr, pinned by version; everything else is static under
   provenance stripped. `data/policy.onnx`: fp16 weights, fp32 io (20 MB).
 - `data/base_*.f32`: per-tick skill `[T, 64]` per base clip (`walk` is
   `walk_ff_loop_180_R_002_A256_M`; `walkA`, `walkB` and `walkstop` are the
-  alternatives);
-  `data/ref_*.f32`: the reference pose `[T, 36]` per tick (root pos, root quat
-  XYZW, 29 joints), kept for a future ghost view; the start pose is in
-  `rows.json`.
+  alternatives); the start pose is in `rows.json`. Reference motions are not
+  redistributed here; get them from the official BONES-SEED release.
 - `data/skills.json` + `data/skills/*.f32`: the chaining palette, fifteen
   clips encoded offline the same way (walk, jog, run, sprint, walk backward,
   side steps, turn, carry, stand, crouch, squat, wave, salute, clap, reach).
