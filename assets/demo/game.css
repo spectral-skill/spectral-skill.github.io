@@ -1,0 +1,82 @@
+/* Game mode HUD (?game=1): pixel fonts (Press Start 2P keycaps/chips, VT323 readouts), cream/ink,
+   hard offset shadows. Laid out for a 1920x1080 capture; scales down for the browser. SIL OFL fonts. */
+@font-face{font-family:'Press Start 2P';src:url('./fonts/press-start-2p-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'VT323';src:url('./fonts/vt323-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:block}
+.spectral-game{--ink:#1b1d2a;--cream:#f6f0dc;--pillar:#ffd447;--base:#8fd3ff;--layer:#ff8a3d;--knob:#ffd447;--shot:#b18cff;margin:0;color:var(--ink);font-family:'VT323',monospace;background:#dfe9f2}
+.spectral-game .demo{display:block;width:100%;height:100dvh;max-width:none;border:0;border-radius:0;overflow:hidden}
+.spectral-game .demo-stage{width:100%;height:100%;min-height:540px;background:linear-gradient(180deg,#bcdcf2 0%,#d7e8ee 42%,#e4ecdf 58%,#dde8d2 100%)}
+.spectral-game .demo-panel,.spectral-game .stage-top,.spectral-game .demo-say{display:none!important}
+.spectral-game #view{width:100%;height:100%;position:absolute;inset:0}
+.game-ui{position:absolute;inset:0;pointer-events:none;padding:48px 56px;color:var(--ink);font-size:30px;line-height:1.2}
+.game-ui *{box-sizing:border-box}
+.game-ui button,.game-ui input{pointer-events:auto;font:inherit;color:inherit}
+.game-ui [hidden]{display:none!important}
+.game-ui button{cursor:pointer;border:4px solid var(--ink);background:var(--cream);box-shadow:0 7px 0 var(--ink);font-family:'Press Start 2P',monospace;font-weight:400;transition:background .12s,transform .12s,box-shadow .12s}
+.game-ui button:active,.game-ui button.active{transform:translateY(5px);box-shadow:0 2px 0 var(--ink);background:var(--pillar)}
+.game-ui button:focus-visible,.game-ui input:focus-visible{outline:4px solid #a473cc;outline-offset:4px}
+/* top: pillar chip + live operation, corner tag + clock */
+.hud-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.hud-pillar{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.hud-chip{display:inline-block;font-family:'Press Start 2P',monospace;font-size:38px;line-height:1;padding:20px 26px 18px;background:var(--pillar);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);letter-spacing:1px}
+.hud-op{font-family:'VT323',monospace;font-size:56px;line-height:1;padding:10px 18px 8px;background:rgba(246,240,220,.92);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);max-width:1320px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-op.switching{background:var(--pillar)}
+.hud-corner{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.hud-tag{font-family:'VT323',monospace;font-size:32px;line-height:1;padding:8px 14px 6px;background:rgba(246,240,220,.9);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.hud-clock{font-family:'Press Start 2P',monospace;font-size:22px;line-height:1;color:var(--ink);text-shadow:2px 2px 0 var(--cream),-2px -2px 0 var(--cream),2px -2px 0 var(--cream),-2px 2px 0 var(--cream);font-variant-numeric:tabular-nums}
+/* right: the live command, one row per ingredient */
+.hud-stack{position:absolute;right:56px;top:160px;width:440px;display:flex;flex-direction:column;gap:10px}
+.stack-head{font-family:'Press Start 2P',monospace;font-size:18px;line-height:1;color:var(--ink);text-shadow:2px 2px 0 var(--cream),-2px -2px 0 var(--cream),2px -2px 0 var(--cream),-2px 2px 0 var(--cream);margin-bottom:6px;text-align:right}
+.hud-stack .row{display:grid;grid-template-columns:1fr 92px;grid-template-rows:auto 12px;column-gap:14px;row-gap:6px;align-items:end;padding:8px 14px 10px;background:rgba(27,29,42,.86);color:var(--cream);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.hud-stack .row span{font-size:36px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-stack .row b{font-size:34px;line-height:1;font-weight:400;text-align:right;font-variant-numeric:tabular-nums}
+.hud-stack .row i{grid-column:1/-1;display:block;height:12px;background:var(--base);box-shadow:inset 0 0 0 2px rgba(0,0,0,.25);transition:width .08s linear}
+.hud-stack .row.layer i{background:var(--layer)}.hud-stack .row.knob i{background:var(--knob)}.hud-stack .row.shot i{background:var(--shot)}
+.hud-stack .row.layer span,.hud-stack .row.knob span{color:#ffe2c7}
+/* bottom-left: keycaps and layer buttons, lit from the live command */
+.hud-keys{position:absolute;left:56px;bottom:112px;display:flex;align-items:flex-end;gap:36px}
+.hud-wasd{display:grid;grid-template-columns:repeat(3,84px);gap:12px}
+.hud-wasd button{position:relative;height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0}
+.hud-wasd button:nth-child(1){grid-column:2}.hud-wasd button:nth-child(2){grid-column:1}
+.hud-wasd button::before{content:'';position:absolute;left:6px;top:6px;width:10px;height:5px;background:#fff;box-shadow:0 5px #fff}
+.hud-wasd kbd{font:400 30px 'Press Start 2P',monospace}.hud-wasd small{font-family:'VT323',monospace;font-size:22px;line-height:1}
+.hud-wasd button.active{box-shadow:0 2px 0 var(--ink),0 0 26px rgba(255,212,71,.55)}
+.hud-buttons{display:flex;gap:12px;margin-bottom:0}
+.hud-buttons button{height:62px;display:flex;align-items:center;gap:0;padding:0;overflow:hidden;background:rgba(27,29,42,.86);color:var(--cream)}
+.hud-buttons kbd{font:400 22px 'Press Start 2P',monospace;background:var(--cream);color:var(--ink);height:54px;display:flex;align-items:center;padding:0 14px;border-right:4px solid var(--ink)}
+.hud-buttons span{font:400 18px 'Press Start 2P',monospace;padding:0 16px}
+.hud-buttons button.active{background:var(--layer);color:var(--ink);box-shadow:0 2px 0 var(--ink),0 0 26px rgba(255,138,61,.6)}
+.hud-buttons button[data-layer=bow].active{background:var(--shot)}
+/* bottom: slim act timeline */
+.hud-timeline{position:absolute;left:56px;right:56px;bottom:44px;display:flex;gap:10px;height:44px}
+.hud-timeline .act{position:relative;height:18px;margin-top:26px;background:rgba(27,29,42,.28);border:3px solid var(--ink);overflow:visible;opacity:.55}
+.hud-timeline .act.now{opacity:1}
+.hud-timeline .act.now span{z-index:2;background:var(--cream);padding:4px 10px 3px;margin-left:-10px;top:-34px;border:3px solid var(--ink);text-shadow:none}
+.hud-timeline .act i{position:absolute;left:0;top:0;bottom:0;background:var(--pillar);display:block}
+.hud-timeline .act span{position:absolute;left:0;top:-32px;z-index:1;font-family:"Press Start 2P",monospace;font-size:20px;line-height:1;color:var(--ink);text-shadow:2px 2px 0 var(--cream),-2px -2px 0 var(--cream),2px -2px 0 var(--cream),-2px 2px 0 var(--cream);white-space:nowrap}
+/* playground panel: live controls, hidden during scripted takes */
+.game-panel{position:absolute;right:56px;bottom:112px;width:560px;max-height:520px;display:flex;flex-direction:column;background:rgba(246,240,220,.94);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);pointer-events:auto;font-size:26px}
+.game-ui.scripted .game-panel{display:none}
+.panel-tabs{display:flex;gap:10px;align-items:center;padding:14px;border-bottom:4px solid var(--ink)}
+.panel-tabs button{font-size:16px;padding:14px 16px;box-shadow:0 4px 0 var(--ink)}.panel-tabs button.active{background:var(--pillar);transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.panel-tabs span{margin-left:auto;font-size:22px;opacity:.8}
+.panel-body{overflow:auto;padding:14px}
+.pane-note{font-size:22px;margin-bottom:12px;opacity:.8}
+.palette{display:flex;flex-wrap:wrap;gap:10px}
+.palette button{font-size:12px;padding:12px 10px;box-shadow:0 4px 0 var(--ink)}.palette button.active{background:var(--pillar);transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.knob{display:grid;grid-template-columns:150px 80px 1fr;gap:10px;align-items:center;margin:6px 0;font-size:24px}
+.knob output{text-align:right;font-variant-numeric:tabular-nums}
+.game-ui input[type=range]{width:100%;accent-color:#9674bf;margin:0;height:18px;cursor:pointer}
+.panel-foot{display:flex;gap:10px;align-items:center;padding:14px;border-top:4px solid var(--ink)}
+.panel-foot button{font-size:12px;padding:12px 10px;box-shadow:0 4px 0 var(--ink)}
+.panel-foot span{margin-left:auto;font-size:22px}
+.has-fallen #g-health{background:#f8bbac;padding:6px 10px}
+@media(max-width:1400px){.game-ui{padding:24px 28px;font-size:22px}.hud-chip{font-size:24px;padding:14px 16px 12px}.hud-op{font-size:36px}.hud-tag{font-size:22px}.hud-clock{font-size:14px}.hud-stack{width:300px;top:120px;right:28px}.hud-stack .row span{font-size:26px}.hud-stack .row b{font-size:24px}.stack-head{font-size:12px}.hud-wasd{grid-template-columns:repeat(3,56px)}.hud-wasd button{height:56px}.hud-wasd kbd{font-size:18px}.hud-wasd small{font-size:14px}.hud-buttons button{height:44px}.hud-buttons kbd{font-size:14px;height:36px;padding:0 10px}.hud-buttons span{font-size:12px;padding:0 10px}.hud-keys{left:28px;bottom:80px;gap:20px}.hud-timeline{left:28px;right:28px;bottom:28px}.hud-timeline .act span{font-size:12px}.game-panel{width:420px;right:28px;bottom:80px;max-height:420px;font-size:20px}.panel-tabs button{font-size:12px;padding:10px}.palette button{font-size:10px;padding:8px}.knob{font-size:18px;grid-template-columns:110px 60px 1fr}}
+@media(prefers-reduced-motion:reduce){.game-ui button{transition:none}}
+/* source insets: kinematic replays of the skills being mixed (WebGL viewports under these frames) */
+.hud-insets .inset{position:absolute;border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);pointer-events:none}
+.hud-insets .inset-head{position:absolute;left:-4px;top:-4px;right:-4px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 12px 4px;background:var(--ink);color:var(--cream)}
+.hud-insets .inset-name{font-family:'VT323',monospace;font-size:34px;line-height:1}
+.hud-insets .inset-w{font-family:'VT323',monospace;font-size:34px;line-height:1;font-weight:400;font-variant-numeric:tabular-nums}
+.hud-insets .inset-bar{position:absolute;left:0;bottom:0;height:10px;background:var(--base);display:block;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+.hud-insets small{position:absolute;right:8px;bottom:14px;font-family:'VT323',monospace;font-size:20px;line-height:1;color:var(--ink);opacity:.75}
+@media(max-width:1400px){.hud-insets{display:none}}

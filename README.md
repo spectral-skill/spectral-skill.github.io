@@ -137,6 +137,47 @@ Simulator parameters (kp/kd, armature, joint-limit solref/solimp, zero joint
 damping) are written after compiling, as the runtime does: baking them into
 the XML changes MuJoCo's compile-time derived terms and drifts the rollout.
 
+## Game view and recording
+
+Open `assets/demo/index.html?game=1` for the optional game view. It reuses the
+same ONNX tracker, MuJoCo simulator, skill tables and renderer as the research
+demo; `game.js` and `game.css` add the controls and decorative scenery.
+
+- Hold A/D to steer and W/S to change speed. Numbered buttons use Claude's
+  original pixel fonts, cream keycaps and colored activation effects:
+  1 Boxing, 2 Airplane, 3 Crouch, 4 Confident, 5 Tired, and 6 Bow.
+  Keys 1–5 toggle; Bow plays once and returns. Meters show actual applied
+  weights, including transitions. Clapping is excluded.
+- `game-motions.js` loads the cached motion streams in `data/game-motions.json`.
+  Boxing and Airplane are alternative projected arm layers; Crouch is a
+  convex blend with the current base; Confident and Tired select alternative
+  base streams. Bow temporarily replaces the base and fades back. These
+  operations change commands without resetting the physical robot or tracker.
+  They are distinct from the original demo's generic spectral sliders.
+- Mix keeps walk, jog and turn streams running while their normalized weights
+  change. Game mode also permits manual spectral directions over the mixture.
+- Switching mode or pressing Reset starts a new physical rollout. These
+  actions are explicit; a fall stops playback and is not automatically hidden
+  by a restart. The default research view retains its original behavior.
+- Rehearse executes a labeled 24-second input schedule through the same control
+  handlers. Input Log downloads the selected mode, events and actual final
+  coefficients. Scripted inputs are identified separately from live controls.
+
+For deterministic browser capture, use `?game=1&capture=1`. This starts paused
+and exposes `spectralGame.startTake('steering' | 'mixing')`, `advance(ticks)`
+and `snapshot()`. At 50 Hz, two ticks per captured frame produce 25 fps video
+at simulation speed. This does not claim wall-clock inference performance.
+Capture the complete browser viewport to include the actual controls. The
+runtime refuses concurrent stepping; `spectralDemo.pause()` waits for an
+in-flight step before returning. The recorder should reject falls, unexpected
+resets and non-monotonic tick counts, and retain complete numerical traces.
+
+Low-poly trees, shrubs, rocks, flower clusters and the ground grid provide
+world-fixed visual landmarks. Foreground trees become translucent when their
+projected bounds overlap the robot, then fade back as the view clears. Small
+repeated decorations use instanced rendering. Scenery is visual, not physical
+obstacles. These changes do not publish or deploy the site.
+
 ## Sharing a private preview as claude.ai Artifacts
 
 `work/build_artifacts.py` stages the built site as two Artifacts, because an

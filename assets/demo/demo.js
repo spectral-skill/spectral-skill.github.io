@@ -25,6 +25,8 @@ const MODEL = new URL('./model/', import.meta.url);
 // Data and model files carry the script's version, so a new ?v= in index.html
 // also refreshes every table, the policy and the meshes in returning browsers.
 const VERSION = new URL(import.meta.url).searchParams.get('v') || '';
+const GAME_MODE = new URLSearchParams(location.search).get('game') === '1';
+const CAPTURE_MODE = GAME_MODE && new URLSearchParams(location.search).get('capture') === '1';
 const versioned = (path, base) => { const u = new URL(path, base); if (VERSION) u.searchParams.set('v', VERSION); return u; };
 const MESH_FILES = [
   'head_link', 'left_ankle_pitch_link', 'left_ankle_roll_link', 'left_elbow_link', 'left_hip_pitch_link',
@@ -50,8 +52,8 @@ const KNOB_LABELS = {
   stand: ['Stand', '+ fade locomotion out'],
 };
 const KNOB_ORDER = ['rarm', 'larm', 'both', 'turn', 'speed', 'height', 'clearance', 'arms_out', 'lateral', 'stand'];
-// A fall is a low pelvis together with a tipped torso; a deep squat alone
-// takes the pelvis to about 0.3 m while staying upright.
+// Either a very low pelvis or a tipped torso marks a fall. A deep squat
+// alone takes the pelvis to about 0.3 m while staying upright.
 const FALL_HEIGHT = 0.22;
 const FALL_UPRIGHT = 0.3;
 const RESTART_AFTER_FALL_TICKS = 60;
@@ -363,6 +365,8 @@ class Sim {
     this.tick = 0;
     this.fell = false;
     this.restartAt = null;
+    this.autoRestart = !GAME_MODE;
+    this.restartCount = 0;
     this.trace = [];
     this.setRow(rowsSpec.rows[0].id);
   }
@@ -483,6 +487,8 @@ class Sim {
   }
 
   restart() {
+    this.restartCount++;
+    this.resetCommandTransform?.();
     if (this.mode === 'chain') {
       const c = this.chain;
       c.t = 0; c.nxt = null; c.tn = 0; c.k = 0; c.queue = []; c.pos = c.history.length - 1;
@@ -506,7 +512,7 @@ class Sim {
 
   /** The amplitude a knob is heading to: the slider if the visitor moved it, else the row's sweep. */
   targetKnob(k) {
-    if (this.mode !== 'knobs') return 0;
+    if (this.mode !== 'knobs') return GAME_MODE ? (this.manual[k] ?? 0) : 0;
     if (this.manual[k] != null) return this.manual[k];
     if (!this.sweep) return 0;
     return scheduleValue(this.row.schedule[k], this.schedTick);
@@ -523,7 +529,10 @@ class Sim {
       const d = Math.max(-this.rateLimit, Math.min(this.rateLimit, target - cur));
       this.knobValue[k] = Math.abs(target - cur) <= this.rateLimit ? target : cur + d;
     }
-    if (this.mode === 'chain') this.chainCode(); else if (this.mode === 'mix') this.mixCode(); else this.baseCode();
+    // Game mode installs commandSource (game-compose.js): one live mixture that CHAIN/MIX/STEER all edit.
+    if (this.commandSource) this.commandSource(this.cmd);
+    else if (this.mode === 'chain') this.chainCode(); else if (this.mode === 'mix') this.mixCode(); else this.baseCode();
+    this.commandTransform?.(this.cmd);
     for (const k of KNOB_ORDER) {
       const a = this.knobValue[k];
       if (a === 0) continue;
@@ -538,7 +547,7 @@ class Sim {
     if (this.robot.baseHeight < FALL_HEIGHT || -s.gravity[2] < FALL_UPRIGHT) this.fell = true;
     if (this.fell && this.restartAt == null) this.restartAt = t + RESTART_AFTER_FALL_TICKS;
     this.tick = t + 1;
-    if (this.restartAt != null && this.tick >= this.restartAt) {
+    if (this.autoRestart && this.restartAt != null && this.tick >= this.restartAt) {
       if (this.mode === 'chain') this.setChain(this.skillsSpec.default_skill); else this.restart();
     }
   }
@@ -731,12 +740,12 @@ class Viewer {
     this.camera.updateProjectionMatrix();
   }
 
-  render(sim) {
+  render(sim, dtOverride) {
     this.robot.update(sim.robot.geomXpos, sim.robot.geomXmat);
     const p = sim.robot.pelvis, xpos = sim.robot.xpos;
     this.follow.set(xpos[3 * p], xpos[3 * p + 1], 0.85);
     // frame-rate independent follow (time constant 0.16 s); snap on a teleport such as a restart
-    const now = performance.now(), dt = Math.min((now - (this.lastRender ?? now)) / 1000, 0.25);
+    const now = performance.now(), dt = dtOverride ?? Math.min((now - (this.lastRender ?? now)) / 1000, 0.25);
     this.lastRender = now;
     const delta = this.follow.clone().sub(this.controls.target);
     const k = delta.length() > 1.5 ? 1 : 1 - Math.exp(-dt / 0.16);
@@ -748,7 +757,9 @@ class Viewer {
     this.rim.position.set(t.x - 1.5, t.y - 3.5, 3.0); this.rim.target.position.set(t.x, t.y, 0.8);
     this.contact.position.set(xpos[3 * p], xpos[3 * p + 1], 0.003);
     this.controls.update();
+    this.beforeRender?.(sim, dt);
     this.renderer.render(this.scene, this.camera);
+    this.afterRender?.(sim, dt); // game mode: picture-in-picture source replays
   }
 }
 
@@ -1060,7 +1071,7 @@ async function main() {
     modeChain.addEventListener('click', () => setMode('chain'));
     buildKnobs(); markRow(); setMode('knobs');
     const playBtn = $('play'), resetBtn = $('reset'), slowChk = $('slow');
-    let playing = true;
+    let playing = !CAPTURE_MODE;
     playBtn.disabled = false; resetBtn.disabled = false;
     playBtn.addEventListener('click', () => { playing = !playing; playBtn.textContent = playing ? 'Pause' : 'Play'; });
     resetBtn.addEventListener('click', () => { if (sim.mode === 'chain') { sim.setChain(skillsSpec.default_skill); renderHistory(); } else sim.restart(); });
@@ -1084,16 +1095,24 @@ async function main() {
       if (playing && visible && !stepping) {
         stepping = true;
         let n = 0;
-        while (acc >= tickDt && n < 2) {
+        while (playing && acc >= tickDt && n < 2) {
           const t0 = performance.now();
+          api.beforeStep?.(sim);
           await sim.step();
+          api.afterStep?.(sim);
+          if (GAME_MODE && sim.fell) playing = false;
           tickMs = 0.9 * tickMs + 0.1 * (performance.now() - t0);
           acc -= tickDt; n++;
         }
         if (acc > 2 * tickDt) acc = 0; // fell behind: drop time instead of spiralling
         stepping = false;
       } else if (!playing || !visible) { acc = 0; }
-      viewer.render(sim);
+      renderFrame();
+      requestAnimationFrame(frame);
+    }
+    function renderFrame(dtOverride) {
+      const now = performance.now();
+      viewer.render(sim, dtOverride);
       frames++;
       if (now - fpsAt > 500) { fps = frames * 1000 / (now - fpsAt); frames = 0; fpsAt = now; }
       for (const k of KNOB_ORDER) {
@@ -1111,10 +1130,47 @@ async function main() {
         + `<span>pelvis</span><b>${sim.fell ? 'fell, restarting' : sim.robot.baseHeight.toFixed(2) + ' m'}</b>`
         + `<span>tick</span><b>${tickMs.toFixed(1)} ms · ${fps.toFixed(0)} fps</b>`;
       status.textContent = !playing ? 'paused' : sim.mode === 'chain' ? `chaining: ${sim.chainLabel}` : sim.mode === 'mix' ? 'mixing skills' : (sim.sweep && !sim.primary.some((k) => sim.manual[k] != null) ? 'sweeping the row’s schedule' : 'your slider setting');
-      requestAnimationFrame(frame);
+      api.onRender?.(sim);
     }
-    requestAnimationFrame(frame);
-    window.spectralDemo = { sim, viewer, bundle, skillsSpec, setMode, sayPhrase, applyMix, get trace() { return sim.trace; } };
+    const api = window.spectralDemo = {
+      sim, viewer, bundle, skillsSpec, rowsSpec, setMode, sayPhrase, applyMix,
+      get trace() { return sim.trace; },
+      get playing() { return playing; },
+      async pause() {
+        playing = false;
+        while (stepping) await new Promise((resolve) => setTimeout(resolve, 0));
+        acc = 0;
+      },
+      play() {
+        if (CAPTURE_MODE) throw new Error('Capture mode advances by simulation ticks.');
+        if (sim.fell) throw new Error('Reset explicitly before continuing after a fall.');
+        playing = true; last = performance.now(); acc = 0;
+      },
+      render: renderFrame,
+      async advance(ticks) {
+        if (playing || stepping) throw new Error('Pause before advancing; only one tick loop may run.');
+        if (!Number.isInteger(ticks) || ticks < 0 || ticks > 5000) throw new Error('Invalid tick count.');
+        stepping = true;
+        try {
+          for (let i = 0; i < ticks; i++) {
+            if (sim.fell) throw new Error(`Fall retained at tick ${sim.tick}; reset explicitly.`);
+            api.beforeStep?.(sim);
+            await sim.step();
+            api.afterStep?.(sim);
+          }
+        } finally {
+          stepping = false;
+          renderFrame(ticks / bundle.rates.control_hz);
+        }
+      },
+    };
+    if (GAME_MODE) {
+      // game.js loads game-compose.js (the unified command) itself; game-motions.js is superseded.
+      const game = await import(versioned('./game.js', import.meta.url));
+      await game.mountGame(api);
+    }
+    renderFrame(0);
+    if (!CAPTURE_MODE) requestAnimationFrame(frame);
   } catch (err) {
     fail(err);
   }
